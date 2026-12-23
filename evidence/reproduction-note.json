@@ -1,0 +1,7 @@
+{
+ "published_db_sha256": "bf70f4fb2b73018ae8bc02ead38763088db551a3bc146ada8b09386ca49d88fc",
+ "published_build_utc": "2026-12-23T23:13:14Z",
+ "note": "The published build ran minutes before the repo's first commit, so release-manifest build.git_commit is null. The builder tree that produced it is commit d922053 (build_database.py, plan.json and tools byte-identical to the build inputs). A verification rebuild from that committed tree at 2026-12-23T23:4xZ passed the identical gate suite (26 identity gates, dual-reader multiset equality per file, frozen API sample rows, 10/10 controls), i.e. the table contents are pinned-source-identical in both builds; the DuckDB FILE bytes differ between builds (sha256 6911a7ba...) because DuckDB storage layout is not write-deterministic. The artifact of record remains the published file above, exact-identity verified on the Hub.",
+ "verification_rebuild_sha256": "6911a7baa6381ecd4c0cdcdca8a8135f4a8ca105851d18c73bc0e0d9db716b6e",
+ "builder_commit_of_build_inputs": "d922053"
+}
