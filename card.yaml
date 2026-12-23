@@ -1,0 +1,85 @@
+repo: Nason/cms-hospital-finance-database
+file: cms-hospital-finance.duckdb
+pretty_name: CMS Hospital Finance - Cost Reports (2011-2024) & Inpatient Provider Totals (2013-2024)
+license: other
+license_name: us-government-works
+license_link: https://www.usa.gov/government-works
+tags: [cms, medicare, hospital, cost-report, hcris, uncompensated-care, operating-margin, ccn, finance, utilization, healthcare, public-data, duckdb]
+size_category: 100K<n<1M
+alias: db
+intro: |
+  Hospital finance from the two public CMS families that are exact annual
+  files, each edition its own exact-copy table:
+
+  * `cost_report_2011` ... `cost_report_2024` - **Hospital Provider Cost
+    Report** (HCRIS worksheet extract, 14 fiscal-year editions, 117 columns).
+    One row per cost report record (`rpt_rec_num`): facility identity, fiscal
+    period, beds/days/discharges, Worksheet S-10 uncompensated care,
+    salaries, balance sheet, IPPS payment components and the income
+    statement.
+    [Official source](https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report),
+    [methodology](https://data.cms.gov/resources/hospital-provider-cost-report-methodology).
+  * `inpatient_provider_2013` ... `inpatient_provider_2024` - **Medicare
+    Inpatient Hospitals - by Provider** (MUP_INP ..._Prv, 12 calendar-year
+    editions). One row per hospital CCN: Medicare fee-for-service inpatient
+    provider totals - the independent control grain for the
+    by-provider-and-service product (`Nason/cms-hospital-payments-database`).
+    [Official source](https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider).
+
+  Every source column is an exact VARCHAR copy under its source name (CCNs
+  keep leading zeros; blanks '' are empty worksheet cells or CMS suppression,
+  never zero; negative filed values preserved), plus row provenance
+  `source_edition` and `source_dataset_id`. The `sources` table pins all 26
+  official files (URL, SHA-256, bytes, Last-Modified, retrieval instant,
+  grain, data-api row-count corroboration). The `methodology_fields` table
+  maps all 117 cost-report columns to their HCRIS worksheet/line/column
+  references parsed from the pinned CMS data dictionary PDF - every
+  cost-report field is a methodology-derived worksheet extract. Two views
+  (`cost_reports`, `inpatient_provider`) UNION the editions BY NAME with
+  normalized column names and add `data_year` / `source_table` - names only,
+  values untouched.
+
+  **Multiple reports per hospital are real**: cost reports are keyed by
+  `rpt_rec_num`, and a CCN can file several reports in one year (short fiscal
+  years, replacement reports) - FY2024 has 6,109 reports from 6,026 distinct
+  CCNs. Never collapse them by picking an arbitrary row; aggregate or select
+  by fiscal period explicitly. Report status is edition-level: these are the
+  published `*_Final.csv` annual files (no per-row status column exists).
+  In the `inpatient_provider` view, chronic-condition percentage columns are
+  NULL for 2013-2016 because those editions do not carry them (schema change
+  in 2017), not because values were suppressed.
+
+  **Not included (labeled access gap, 2026-12-23)**: the three Care Compare
+  quality files (Hospital General Information xubh-q36u, Unplanned Hospital
+  Visits 632h-zaca, Complications and Deaths ynj2-r877).
+  data.cms.gov/provider-data answered HTTP 403 to this build client's plain
+  ordinary GETs while serving the same URLs to another plain client the same
+  day; rather than disguise the client, the release ships without them. They
+  remain planned quality-history tables for a follow-up revision.
+quick_start_sql: |
+  -- FY2024 operating margin inputs for one hospital (CCN is TEXT, dollar
+  -- fields CAST on use; several reports per CCN are possible - key on
+  -- rpt_rec_num)
+  SELECT rpt_rec_num, "Provider CCN", "Hospital Name",
+         "Fiscal Year Begin Date", "Fiscal Year End Date",
+         CAST("Net Patient Revenue" AS DOUBLE)        AS net_patient_revenue,
+         CAST("Less Total Operating Expense" AS DOUBLE) AS operating_expense,
+         CAST("Cost of Uncompensated Care" AS DOUBLE) AS uncompensated_care
+  FROM db.cost_report_2024
+  WHERE "Provider CCN" = '330101';
+footer: |
+  ## Coverage and joins
+
+  Coverage is every published edition of both families in the official
+  data.cms.gov catalog at the 2026-12-23 retrieval: cost reports FY2011-FY2024
+  (the FY2024 file is the October 2026 release), inpatient provider totals
+  CY2013-CY2024. Join cost reports to provider totals and to
+  `Nason/cms-hospital-payments-database` on CCN
+  (`"Provider CCN"` = `Rndrng_Prvdr_CCN`, TEXT, six characters, leading zeros
+  preserved); fiscal-year cost reports overlap calendar-year PUFs - align
+  periods explicitly. Do not estimate total hospital revenue by summing
+  Medicare by-service payments; use the cost report income statement, and use
+  provider totals as the independent Medicare inpatient control.
+
+  Reproducible build, pinned sources and receipts:
+  https://github.com/ian-nason/cms-hospital-finance-database

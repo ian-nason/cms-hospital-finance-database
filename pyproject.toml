@@ -1,0 +1,12 @@
+[project]
+name = "cms-hospital-finance-database"
+version = "1.0.0"
+description = "CMS hospital finance and quality: Hospital Provider Cost Reports (2011-2024), Medicare Inpatient Hospitals by Provider totals (2013-2024) and Care Compare quality history as one DuckDB database"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.5,<1.6",
+    "datapond-build @ git+https://github.com/datapond-db/datapond-build@v0.1.7",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]

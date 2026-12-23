@@ -1,0 +1,322 @@
+{
+ "catalog": "https://data.cms.gov/data.json via run-20261222-fable CMS coverage ledger; https://data.cms.gov/provider-data/data.json (via harness fetcher, 2026-12-23)",
+ "landing": [
+  "https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report",
+  "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider"
+ ],
+ "methodology": [
+  "https://data.cms.gov/resources/hospital-provider-cost-report-methodology",
+  "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-methodology"
+ ],
+ "costreport_dictionary_pdf": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+ "frozen_utc": "2026-12-23T19:53:56Z",
+ "access_gaps": [
+  {
+   "dataset_id": "xubh-q36u",
+   "table": "hospital_general_snapshot",
+   "status": "blocked-by-403",
+   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
+  },
+  {
+   "dataset_id": "632h-zaca",
+   "table": "unplanned_visits",
+   "status": "blocked-by-403",
+   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
+  },
+  {
+   "dataset_id": "ynj2-r877",
+   "table": "complications_deaths",
+   "status": "blocked-by-403",
+   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
+  }
+ ],
+ "files": {
+  "cost_report_2011": {
+   "title": "Hospital Provider Cost Report : 2011-12-04",
+   "dataset_uuid": "0a31449d-f83f-4873-ba85-22accb8092ec",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/b9d68c82-8adb-46f0-9d9a-d49f2b3e9319/CostReport_2011_Final.csv",
+   "bytes": 4151511,
+   "sha256": "cf893221cd007bc488dd7b99061290df7585eaebe92630c8929715f29d779086",
+   "last_modified": "Thu, 24 Sep 2026 19:09:41 GMT",
+   "retrieved_utc": "2026-12-23T19:53:10Z",
+   "rows": 6152,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2012": {
+   "title": "Hospital Provider Cost Report : 2012-12-04",
+   "dataset_uuid": "03e9562b-7424-430b-87d8-1901959b84d0",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/1ed975f4-abc2-4e71-90c2-0d81cea4c3b8/CostReport_2012_Final.csv",
+   "bytes": 4203668,
+   "sha256": "d15d3af87c702d11c6e627005294f6e517719a4ef38809336873178c9c6da456",
+   "last_modified": "Thu, 24 Sep 2026 19:13:29 GMT",
+   "retrieved_utc": "2026-12-23T19:53:17Z",
+   "rows": 6227,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2013": {
+   "title": "Hospital Provider Cost Report : 2013-12-04",
+   "dataset_uuid": "e4d392f3-f91d-4e04-8308-33adc098cae1",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/33bcf4f2-fbaf-4d82-b945-f9ac40896525/CostReport_2013_Final.csv",
+   "bytes": 4241430,
+   "sha256": "33d5a9c50c41e378750066b7b7992fb8f017a525a753921c9b8a03ffc5208685",
+   "last_modified": "Thu, 24 Sep 2026 19:20:10 GMT",
+   "retrieved_utc": "2026-12-23T19:53:19Z",
+   "rows": 6248,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2014": {
+   "title": "Hospital Provider Cost Report : 2014-12-04",
+   "dataset_uuid": "fa5caf84-7fef-453b-845f-d4e28e80d98e",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/64bbb8b4-55c1-410f-a676-afff804e571c/CostReport_2014_Final.csv",
+   "bytes": 4245527,
+   "sha256": "7ef533424449ea46329b5f4ba18da112254b6fa83ee0d8b60c8563c6ccf078be",
+   "last_modified": "Thu, 24 Sep 2026 19:33:33 GMT",
+   "retrieved_utc": "2026-12-23T19:53:27Z",
+   "rows": 6250,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2015": {
+   "title": "Hospital Provider Cost Report : 2015-12-04",
+   "dataset_uuid": "56c94ab5-aafe-41d8-adc3-1c02269970c6",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/ccf521c3-429e-4ac5-889d-e2e07d9b0b82/CostReport_2015_Final.csv",
+   "bytes": 4241420,
+   "sha256": "769cbc20bfd7804c8b27918ad7bbeb6e6507b20612a03e437de757c3e8b0e5b9",
+   "last_modified": "Thu, 24 Sep 2026 19:43:23 GMT",
+   "retrieved_utc": "2026-12-23T19:53:28Z",
+   "rows": 6258,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2016": {
+   "title": "Hospital Provider Cost Report : 2016-12-04",
+   "dataset_uuid": "b2af4307-65aa-40fb-a6ff-88d05a919fd2",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/e35f9c2f-8b57-44d6-9b4d-20dc1ea3d89f/CostReport_2016_Final.csv",
+   "bytes": 4207542,
+   "sha256": "525baaaf2d01115bc19fa0971f73110cb70f1d71bce8f32cdb063ab4de14af8a",
+   "last_modified": "Thu, 24 Sep 2026 19:52:08 GMT",
+   "retrieved_utc": "2026-12-23T19:53:29Z",
+   "rows": 6211,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2017": {
+   "title": "Hospital Provider Cost Report : 2017-12-04",
+   "dataset_uuid": "62b6b160-3f7f-4a31-898e-996a410fc9a1",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/e708feb7-2645-4e94-8e97-7780f93d41a0/CostReport_2017_Final.csv",
+   "bytes": 4175965,
+   "sha256": "405888ab4b9e19c0e2597b59f024f0cbaddaa0d0432682ddafbfb8493760df97",
+   "last_modified": "Thu, 24 Sep 2026 19:56:16 GMT",
+   "retrieved_utc": "2026-12-23T19:53:30Z",
+   "rows": 6175,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2018": {
+   "title": "Hospital Provider Cost Report : 2018-12-04",
+   "dataset_uuid": "2caad1a6-e674-47ce-84e7-d14a945e38c9",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/e26efb20-0229-4b2a-861f-0552d9260bab/CostReport_2018_Final.csv",
+   "bytes": 4175984,
+   "sha256": "784e2f27f5ff126235c36576d2a838f8752437c5edcff7c90dda62dc59f69195",
+   "last_modified": "Thu, 24 Sep 2026 20:03:21 GMT",
+   "retrieved_utc": "2026-12-23T19:53:31Z",
+   "rows": 6161,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2019": {
+   "title": "Hospital Provider Cost Report : 2019-12-04",
+   "dataset_uuid": "90a10951-7457-4dc8-849d-4b344840f9c8",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/93e2ef4e-7e38-41b8-b858-6434061194fb/CostReport_2019_Final.csv",
+   "bytes": 4159341,
+   "sha256": "26be9187e5acbfbd867ebfd863f842a22bacd6fe423a1088f252dcdbfe797ffb",
+   "last_modified": "Tue, 29 Sep 2026 19:25:08 GMT",
+   "retrieved_utc": "2026-12-23T19:53:35Z",
+   "rows": 6125,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2020": {
+   "title": "Hospital Provider Cost Report : 2020-12-04",
+   "dataset_uuid": "4ebc26db-f8f2-4f7e-89cd-a5bc84dcbfbd",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/3751e76b-c99e-48d0-b1e5-0706d9eeaf4d/CostReport_2020_Final.csv",
+   "bytes": 4127703,
+   "sha256": "1c9eb532587ed02e4703a1bf954900dc2e886132419ec722fb101919a3680883",
+   "last_modified": "Tue, 29 Sep 2026 19:28:06 GMT",
+   "retrieved_utc": "2026-12-23T19:53:36Z",
+   "rows": 6060,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2021": {
+   "title": "Hospital Provider Cost Report : 2021-12-05",
+   "dataset_uuid": "98b7383e-ad67-44d5-a7d8-0a80a92a72c1",
+   "url": "https://data.cms.gov/sites/default/files/2026-10/8b21076c-309e-4eff-a3fe-bd11dff527ca/CostReport_2021_Final.csv",
+   "bytes": 4133308,
+   "sha256": "9ad1c3655dab084e7c9666c2103aba6422f555b5acb1e860d5c80a572acfb6af",
+   "last_modified": "Fri, 02 Oct 2026 13:22:05 GMT",
+   "retrieved_utc": "2026-12-23T19:53:38Z",
+   "rows": 6058,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2022": {
+   "title": "Hospital Provider Cost Report : 2022-12-06",
+   "dataset_uuid": "8457c184-a531-40db-8597-2497fec80c7a",
+   "url": "https://data.cms.gov/sites/default/files/2026-10/1be4ec08-6d9d-4e05-b871-c4d74fe81089/CostReport_2022_Final.csv",
+   "bytes": 4132213,
+   "sha256": "4633eaa53eed156bb6480ba76c4fad426236a3b4f7a345a77f12bd511c427a4f",
+   "last_modified": "Fri, 02 Oct 2026 13:25:59 GMT",
+   "retrieved_utc": "2026-12-23T19:53:43Z",
+   "rows": 6069,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2023": {
+   "title": "Hospital Provider Cost Report : 2023-12-06",
+   "dataset_uuid": "f08d4c46-c0e4-4bcb-a54a-c62c87d59251",
+   "url": "https://data.cms.gov/sites/default/files/2026-10/e48e1326-aeeb-4ad4-acf6-a506871b6d20/CostReport_2023_Final.csv",
+   "bytes": 4155060,
+   "sha256": "0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878",
+   "last_modified": "Fri, 02 Oct 2026 13:37:10 GMT",
+   "retrieved_utc": "2026-12-23T19:53:44Z",
+   "rows": 6109,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "cost_report_2024": {
+   "title": "Hospital Provider Cost Report : 2024-01-02",
+   "dataset_uuid": "44060663-47d8-4ced-a115-b53b4c270acb",
+   "url": "https://data.cms.gov/sites/default/files/2026-10/46b1f5a0-a9dd-4431-beee-2ee7194b4135/CostReport_2024_Final.csv",
+   "bytes": 4153389,
+   "sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+   "last_modified": "Fri, 02 Oct 2026 13:38:16 GMT",
+   "retrieved_utc": "2026-12-23T19:52:11Z",
+   "rows": 6109,
+   "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "inpatient_provider_2013": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2013-12-02",
+   "dataset_uuid": "c5a33eaf-a076-4513-b057-4d10803deca8",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/26990132-59b8-4de0-ba6e-811a756ff0c3/MUP_INP_RY24_P04_V10_DY13_Prv.CSV",
+   "bytes": 962453,
+   "sha256": "344b36d41e3f188e37fcd334c1689814018672b497f9204c837957faabf72445",
+   "last_modified": "Thu, 30 May 2024 20:24:00 GMT",
+   "retrieved_utc": "2026-12-23T19:53:45Z",
+   "rows": 3381,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary-2013-2016"
+  },
+  "inpatient_provider_2014": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2014-12-02",
+   "dataset_uuid": "b685142b-cc56-4ff1-98f1-06bddf2787f1",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/9c770459-6517-4763-ad3e-991ddf7c5d9f/MUP_INP_RY24_P04_V10_DY14_Prv.CSV",
+   "bytes": 956447,
+   "sha256": "c3f0ddc0dcee298949f4039cfc71f011151d20a8b5028ecd4ceb4fdee6f16d3f",
+   "last_modified": "Thu, 30 May 2024 20:19:21 GMT",
+   "retrieved_utc": "2026-12-23T19:53:47Z",
+   "rows": 3359,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary-2013-2016"
+  },
+  "inpatient_provider_2015": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2015-12-02",
+   "dataset_uuid": "5cae9291-4be8-4e3c-94f6-27aaf20c9ded",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/1f667627-0c55-4237-b8e1-6545f9d43e75/MUP_INP_RY24_P04_V10_DY15_Prv.CSV",
+   "bytes": 945906,
+   "sha256": "333ceaeb5926b4635f425d4a8abf6d17b1ecbbcd87cbf49285b1da7891807827",
+   "last_modified": "Thu, 30 May 2024 20:02:20 GMT",
+   "retrieved_utc": "2026-12-23T19:53:48Z",
+   "rows": 3316,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary-2013-2016"
+  },
+  "inpatient_provider_2016": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2016-12-02",
+   "dataset_uuid": "f0fb93a4-3475-42de-b264-9a1e785f1ea4",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/16a75a1e-060b-42dd-b647-a7536eb0373c/MUP_INP_RY24_P04_V10_DY16_Prv.CSV",
+   "bytes": 938104,
+   "sha256": "54b6a21b28096820cfc46e533029af36cbc1dc44b4a9cd534e05767c06b50b75",
+   "last_modified": "Thu, 30 May 2024 19:21:11 GMT",
+   "retrieved_utc": "2026-12-23T19:53:49Z",
+   "rows": 3287,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary-2013-2016"
+  },
+  "inpatient_provider_2017": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2017-12-02",
+   "dataset_uuid": "be4e1a28-8afe-40c3-8d8f-6dba7c539b64",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/c016da49-525e-4c64-adc8-4bef70eabf32/MUP_INP_RY24_P04_V10_DY17_Prv.CSV",
+   "bytes": 1929466,
+   "sha256": "74dd1c18443055c08fc6a4564b920b6b43870591cfef40e27ca1eb01d42d13db",
+   "last_modified": "Thu, 30 May 2024 18:22:11 GMT",
+   "retrieved_utc": "2026-12-23T19:53:50Z",
+   "rows": 3257,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary"
+  },
+  "inpatient_provider_2018": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2018-12-02",
+   "dataset_uuid": "f8f65555-1540-44ef-9808-a64f29b15570",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/7bb03a80-a0ed-4fd9-a7c8-c851c70d484b/MUP_INP_RY24_P04_V10_DY18_Prv.CSV",
+   "bytes": 1920457,
+   "sha256": "60da57d12dd1435878beb14c20e21c85bc95838c4c16d9cae5a8211369d759d2",
+   "last_modified": "Thu, 30 May 2024 18:14:10 GMT",
+   "retrieved_utc": "2026-12-23T19:53:50Z",
+   "rows": 3249,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary"
+  },
+  "inpatient_provider_2019": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2019-12-02",
+   "dataset_uuid": "c349419e-3c6a-419e-8c74-0641b64cca12",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/1c1f6004-9fe2-43d0-907c-203322cd40e7/MUP_INP_RY24_P04_V10_DY19_Prv.CSV",
+   "bytes": 1890111,
+   "sha256": "f2bb123d8fdadcc86ee99168d9a435b070f65d6485e13f2b9718c33b5a396826",
+   "last_modified": "Thu, 30 May 2024 18:09:41 GMT",
+   "retrieved_utc": "2026-12-23T19:53:51Z",
+   "rows": 3198,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary"
+  },
+  "inpatient_provider_2020": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2020-12-02",
+   "dataset_uuid": "d7b2810d-ac10-498f-8794-1c3d9f72ee96",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/c2f4c3df-c7ec-4402-8064-7f7d2586ba56/MUP_INP_RY24_P04_V10_DY20_Prv.CSV",
+   "bytes": 1859836,
+   "sha256": "09adbac6d206e17a23e34952cb0c787b4f36166b2e3bdf4fb48d258819e22cef",
+   "last_modified": "Thu, 30 May 2024 18:00:56 GMT",
+   "retrieved_utc": "2026-12-23T19:53:52Z",
+   "rows": 3156,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary"
+  },
+  "inpatient_provider_2021": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2021-12-02",
+   "dataset_uuid": "c7e1501c-a770-4e2a-beb6-32b3525491a7",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/ef80e842-4949-46e8-ab66-0c4c4310d400/MUP_INP_RY24_P04_V10_DY21_Prv.CSV",
+   "bytes": 1844331,
+   "sha256": "e846567c3790aeebddbfac2ff664f019e07d244142cbd754e334ddaaeefaba46",
+   "last_modified": "Thu, 30 May 2024 17:50:33 GMT",
+   "retrieved_utc": "2026-12-23T19:53:52Z",
+   "rows": 3134,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary"
+  },
+  "inpatient_provider_2022": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2022-12-01",
+   "dataset_uuid": "cc73e77b-7367-48c9-b766-fafefe3f8ffa",
+   "url": "https://data.cms.gov/sites/default/files/2024-05/e95428bb-00a6-46e2-9be2-ffd9c6fe5186/MUP_INP_RY24_P04_V10_DY22_Prv.CSV",
+   "bytes": 1833223,
+   "sha256": "fd7936a716b4973691020cb5d6775eecbe5f0365a27c8acbcbfed240381da77a",
+   "last_modified": "Fri, 24 May 2024 17:19:50 GMT",
+   "retrieved_utc": "2026-12-23T19:53:53Z",
+   "rows": 3120,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary"
+  },
+  "inpatient_provider_2023": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2023-12-01",
+   "dataset_uuid": "ad17abc4-0e93-4828-bba5-e8f39ddafbdb",
+   "url": "https://data.cms.gov/sites/default/files/2025-05/10e4b7e9-40c5-437b-b4d6-61801b6681f2/MUP_INP_RY25_P04_V10_DY23_Prv.CSV",
+   "bytes": 1811896,
+   "sha256": "b5e74604a1ce1d5ca6ee8506595a77a0076f21aaa3e90a42c2516ed8100b4c1d",
+   "last_modified": "Wed, 14 May 2025 20:53:07 GMT",
+   "retrieved_utc": "2026-12-23T19:53:56Z",
+   "rows": 3093,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary"
+  },
+  "inpatient_provider_2024": {
+   "title": "Medicare Inpatient Hospitals - by Provider : 2024-01-01",
+   "dataset_uuid": "ee6fb1a5-39b9-46b3-a980-a7284551a732",
+   "url": "https://data.cms.gov/sites/default/files/2026-04/d9525c59-002b-45b3-af22-c81061a62dcd/mup_inp_ry26_p04_v10_dy24_prv.csv",
+   "bytes": 1783618,
+   "sha256": "c8c556451429e3517efa4dd2c7cc9b707b2344af42ff96c284221ad1062dc705",
+   "last_modified": "Fri, 10 Apr 2026 15:14:18 GMT",
+   "retrieved_utc": "2026-12-23T19:53:56Z",
+   "rows": 3044,
+   "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary"
+  }
+ },
+ "raw_retained": "gzipped under sources/ in this repo (deterministic gzip, roundtrip-verified to the pinned sha256)"
+}
