@@ -1,0 +1,918 @@
+{
+  "attach_file": "cms-hospital-finance.duckdb",
+  "build": {
+    "access_gaps": [
+      {
+        "dataset_id": "xubh-q36u",
+        "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed.",
+        "status": "blocked-by-403",
+        "table": "hospital_general_snapshot"
+      },
+      {
+        "dataset_id": "632h-zaca",
+        "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed.",
+        "status": "blocked-by-403",
+        "table": "unplanned_visits"
+      },
+      {
+        "dataset_id": "ynj2-r877",
+        "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed.",
+        "status": "blocked-by-403",
+        "table": "complications_deaths"
+      }
+    ],
+    "build": {
+      "built_at": "2026-12-23T23:13:14Z",
+      "command": "python build_database.py",
+      "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+      "git_commit": null
+    },
+    "built_at": null,
+    "command": null,
+    "db": "cms-hospital-finance.duckdb",
+    "db_bytes": 76296192,
+    "db_sha256": "bf70f4fb2b73018ae8bc02ead38763088db551a3bc146ada8b09386ca49d88fc",
+    "duckdb": "1.5.6",
+    "environment": null,
+    "git_commit": null,
+    "gzip_sources": [
+      {
+        "gz": "cost_report_2011.csv.gz",
+        "gz_bytes": 1854034,
+        "gz_sha256": "3a78eebd78e430360a12222530f877035a12cc50d1d06a6e22753caf73fa4fcc",
+        "member": "CostReport_2011_Final.csv",
+        "member_sha256": "cf893221cd007bc488dd7b99061290df7585eaebe92630c8929715f29d779086"
+      },
+      {
+        "gz": "cost_report_2012.csv.gz",
+        "gz_bytes": 1878120,
+        "gz_sha256": "b15bf6a0154650db1271ab3dbb3ff51b3e2daaa72d2c8a52625cad67826a236a",
+        "member": "CostReport_2012_Final.csv",
+        "member_sha256": "d15d3af87c702d11c6e627005294f6e517719a4ef38809336873178c9c6da456"
+      },
+      {
+        "gz": "cost_report_2013.csv.gz",
+        "gz_bytes": 1895529,
+        "gz_sha256": "0358f13d69777987b397503618edfbe76c2f0763ab29f089a04732b46349206c",
+        "member": "CostReport_2013_Final.csv",
+        "member_sha256": "33d5a9c50c41e378750066b7b7992fb8f017a525a753921c9b8a03ffc5208685"
+      },
+      {
+        "gz": "cost_report_2014.csv.gz",
+        "gz_bytes": 1896386,
+        "gz_sha256": "d3513a926e189bfe4eab348571b1f6a2948d535d04b259917d0100282f4dd5a6",
+        "member": "CostReport_2014_Final.csv",
+        "member_sha256": "7ef533424449ea46329b5f4ba18da112254b6fa83ee0d8b60c8563c6ccf078be"
+      },
+      {
+        "gz": "cost_report_2015.csv.gz",
+        "gz_bytes": 1898517,
+        "gz_sha256": "163f61b85f2bed49dddb312ccfbfb3f605cc824afdf1b832d7e969506e3c9df4",
+        "member": "CostReport_2015_Final.csv",
+        "member_sha256": "769cbc20bfd7804c8b27918ad7bbeb6e6507b20612a03e437de757c3e8b0e5b9"
+      },
+      {
+        "gz": "cost_report_2016.csv.gz",
+        "gz_bytes": 1883655,
+        "gz_sha256": "0e3088cebbf47254a06df0f3f1a00792d2da5d1f0054b67ea7d75310a18dad27",
+        "member": "CostReport_2016_Final.csv",
+        "member_sha256": "525baaaf2d01115bc19fa0971f73110cb70f1d71bce8f32cdb063ab4de14af8a"
+      },
+      {
+        "gz": "cost_report_2017.csv.gz",
+        "gz_bytes": 1868476,
+        "gz_sha256": "8e077a5b10965a10235cbcfa832b77631a282b11a1ad7600493ba6687a946b39",
+        "member": "CostReport_2017_Final.csv",
+        "member_sha256": "405888ab4b9e19c0e2597b59f024f0cbaddaa0d0432682ddafbfb8493760df97"
+      },
+      {
+        "gz": "cost_report_2018.csv.gz",
+        "gz_bytes": 1869130,
+        "gz_sha256": "c244eaeae43c9b99f0b137f6fa694fcfd891274305fcbecfe6efadeeb83b6123",
+        "member": "CostReport_2018_Final.csv",
+        "member_sha256": "784e2f27f5ff126235c36576d2a838f8752437c5edcff7c90dda62dc59f69195"
+      },
+      {
+        "gz": "cost_report_2019.csv.gz",
+        "gz_bytes": 1862727,
+        "gz_sha256": "2152a235d0754afd3ac12abca1f7ff472f71709911b5c5a17a0c567ac0304377",
+        "member": "CostReport_2019_Final.csv",
+        "member_sha256": "26be9187e5acbfbd867ebfd863f842a22bacd6fe423a1088f252dcdbfe797ffb"
+      },
+      {
+        "gz": "cost_report_2020.csv.gz",
+        "gz_bytes": 1852846,
+        "gz_sha256": "99cfb70de0e20cd22bee6fecaa57899f5da6be220e24b17aec59c0f6a01884f3",
+        "member": "CostReport_2020_Final.csv",
+        "member_sha256": "1c9eb532587ed02e4703a1bf954900dc2e886132419ec722fb101919a3680883"
+      },
+      {
+        "gz": "cost_report_2021.csv.gz",
+        "gz_bytes": 1852678,
+        "gz_sha256": "94d226e6997dd8365414b95a75f23ddeeeaa8a363c8424a3d353d116c1255fdf",
+        "member": "CostReport_2021_Final.csv",
+        "member_sha256": "9ad1c3655dab084e7c9666c2103aba6422f555b5acb1e860d5c80a572acfb6af"
+      },
+      {
+        "gz": "cost_report_2022.csv.gz",
+        "gz_bytes": 1850014,
+        "gz_sha256": "cf716b585b6fbb10b95fa9b223491c8cc5361399cc28791411b8f9d4f32d1d97",
+        "member": "CostReport_2022_Final.csv",
+        "member_sha256": "4633eaa53eed156bb6480ba76c4fad426236a3b4f7a345a77f12bd511c427a4f"
+      },
+      {
+        "gz": "cost_report_2023.csv.gz",
+        "gz_bytes": 1860581,
+        "gz_sha256": "04c3e775cfd6404e10eb5cb7628ac6602c6e05ef09992e20892d061d0e854ed9",
+        "member": "CostReport_2023_Final.csv",
+        "member_sha256": "0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878"
+      },
+      {
+        "gz": "cost_report_2024.csv.gz",
+        "gz_bytes": 1849811,
+        "gz_sha256": "0f118a8a9ffedbc46b633abf644bd40bd00969177e0e649cb21395952bb4ffa2",
+        "member": "CostReport_2024_Final.csv",
+        "member_sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782"
+      },
+      {
+        "gz": "inpatient_provider_2013.csv.gz",
+        "gz_bytes": 316462,
+        "gz_sha256": "aff557554932716600403d8789ea3bbc12eff1d14e0dbce9d259b7d95a92ce3c",
+        "member": "MUP_INP_RY24_P04_V10_DY13_Prv.CSV",
+        "member_sha256": "344b36d41e3f188e37fcd334c1689814018672b497f9204c837957faabf72445"
+      },
+      {
+        "gz": "inpatient_provider_2014.csv.gz",
+        "gz_bytes": 314278,
+        "gz_sha256": "92ab4a8130f6cb403bc1ebc09f187a32844aa5b9851bf5e22eeef5d57b575769",
+        "member": "MUP_INP_RY24_P04_V10_DY14_Prv.CSV",
+        "member_sha256": "c3f0ddc0dcee298949f4039cfc71f011151d20a8b5028ecd4ceb4fdee6f16d3f"
+      },
+      {
+        "gz": "inpatient_provider_2015.csv.gz",
+        "gz_bytes": 311101,
+        "gz_sha256": "f74d5c2cf2f39663bbdf0b33023523e40bd54bcf70e9dae6fa2803decc603e90",
+        "member": "MUP_INP_RY24_P04_V10_DY15_Prv.CSV",
+        "member_sha256": "333ceaeb5926b4635f425d4a8abf6d17b1ecbbcd87cbf49285b1da7891807827"
+      },
+      {
+        "gz": "inpatient_provider_2016.csv.gz",
+        "gz_bytes": 308602,
+        "gz_sha256": "723f2b57ad56a6c44e613e6178c3576f14697cb10820e5ef41653521327fd724",
+        "member": "MUP_INP_RY24_P04_V10_DY16_Prv.CSV",
+        "member_sha256": "54b6a21b28096820cfc46e533029af36cbc1dc44b4a9cd534e05767c06b50b75"
+      },
+      {
+        "gz": "inpatient_provider_2017.csv.gz",
+        "gz_bytes": 735732,
+        "gz_sha256": "2d8fdfa9c472a580840d7e84f7c6eaed2632b37cc01d6bd1901620e931ccc1a5",
+        "member": "MUP_INP_RY24_P04_V10_DY17_Prv.CSV",
+        "member_sha256": "74dd1c18443055c08fc6a4564b920b6b43870591cfef40e27ca1eb01d42d13db"
+      },
+      {
+        "gz": "inpatient_provider_2018.csv.gz",
+        "gz_bytes": 730550,
+        "gz_sha256": "362bad031d63bffff1b083fd3075695add216f75ef86e099a12382d9a055f353",
+        "member": "MUP_INP_RY24_P04_V10_DY18_Prv.CSV",
+        "member_sha256": "60da57d12dd1435878beb14c20e21c85bc95838c4c16d9cae5a8211369d759d2"
+      },
+      {
+        "gz": "inpatient_provider_2019.csv.gz",
+        "gz_bytes": 718602,
+        "gz_sha256": "79aefa1de968a31f29f67c1644f6cc2079b462ca2e65f39bb79924cf1469ac17",
+        "member": "MUP_INP_RY24_P04_V10_DY19_Prv.CSV",
+        "member_sha256": "f2bb123d8fdadcc86ee99168d9a435b070f65d6485e13f2b9718c33b5a396826"
+      },
+      {
+        "gz": "inpatient_provider_2020.csv.gz",
+        "gz_bytes": 702545,
+        "gz_sha256": "f08dff517fe2ae89b2ccd5fe11aba6c2bb29b1d13b710604c7bf2421209c0f0f",
+        "member": "MUP_INP_RY24_P04_V10_DY20_Prv.CSV",
+        "member_sha256": "09adbac6d206e17a23e34952cb0c787b4f36166b2e3bdf4fb48d258819e22cef"
+      },
+      {
+        "gz": "inpatient_provider_2021.csv.gz",
+        "gz_bytes": 693058,
+        "gz_sha256": "bcef54cfd1ff825f5219ad12c44b1c8dc00c05fdf32e3f46ab1b29d516e2318f",
+        "member": "MUP_INP_RY24_P04_V10_DY21_Prv.CSV",
+        "member_sha256": "e846567c3790aeebddbfac2ff664f019e07d244142cbd754e334ddaaeefaba46"
+      },
+      {
+        "gz": "inpatient_provider_2022.csv.gz",
+        "gz_bytes": 690609,
+        "gz_sha256": "a08d776f68478dbf308fb6403da80b07cc759a8f9faada7066d4ececeda68fce",
+        "member": "MUP_INP_RY24_P04_V10_DY22_Prv.CSV",
+        "member_sha256": "fd7936a716b4973691020cb5d6775eecbe5f0365a27c8acbcbfed240381da77a"
+      },
+      {
+        "gz": "inpatient_provider_2023.csv.gz",
+        "gz_bytes": 679274,
+        "gz_sha256": "423571ae1d27747df3a1c042916efd109fe046ed67746f1aeabbb0d8950b6e14",
+        "member": "MUP_INP_RY25_P04_V10_DY23_Prv.CSV",
+        "member_sha256": "b5e74604a1ce1d5ca6ee8506595a77a0076f21aaa3e90a42c2516ed8100b4c1d"
+      },
+      {
+        "gz": "inpatient_provider_2024.csv.gz",
+        "gz_bytes": 667717,
+        "gz_sha256": "527218314e560bc6942db0f7b33efe38ed8df42a646d8b969a539e915d8a4167",
+        "member": "mup_inp_ry26_p04_v10_dy24_prv.csv",
+        "member_sha256": "c8c556451429e3517efa4dd2c7cc9b707b2344af42ff96c284221ad1062dc705"
+      }
+    ],
+    "plan_frozen_utc": "2026-12-23T19:53:56Z",
+    "tables": [
+      {
+        "bytes": 4151511,
+        "checked_utc": "2026-12-23T23:12:43Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6152,
+        "sha256": "cf893221cd007bc488dd7b99061290df7585eaebe92630c8929715f29d779086",
+        "table": "cost_report_2011"
+      },
+      {
+        "bytes": 4203668,
+        "checked_utc": "2026-12-23T23:12:44Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6227,
+        "sha256": "d15d3af87c702d11c6e627005294f6e517719a4ef38809336873178c9c6da456",
+        "table": "cost_report_2012"
+      },
+      {
+        "bytes": 4241430,
+        "checked_utc": "2026-12-23T23:12:45Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6248,
+        "sha256": "33d5a9c50c41e378750066b7b7992fb8f017a525a753921c9b8a03ffc5208685",
+        "table": "cost_report_2013"
+      },
+      {
+        "bytes": 4245527,
+        "checked_utc": "2026-12-23T23:12:46Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6250,
+        "sha256": "7ef533424449ea46329b5f4ba18da112254b6fa83ee0d8b60c8563c6ccf078be",
+        "table": "cost_report_2014"
+      },
+      {
+        "bytes": 4241420,
+        "checked_utc": "2026-12-23T23:12:47Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6258,
+        "sha256": "769cbc20bfd7804c8b27918ad7bbeb6e6507b20612a03e437de757c3e8b0e5b9",
+        "table": "cost_report_2015"
+      },
+      {
+        "bytes": 4207542,
+        "checked_utc": "2026-12-23T23:12:49Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6211,
+        "sha256": "525baaaf2d01115bc19fa0971f73110cb70f1d71bce8f32cdb063ab4de14af8a",
+        "table": "cost_report_2016"
+      },
+      {
+        "bytes": 4175965,
+        "checked_utc": "2026-12-23T23:12:50Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6175,
+        "sha256": "405888ab4b9e19c0e2597b59f024f0cbaddaa0d0432682ddafbfb8493760df97",
+        "table": "cost_report_2017"
+      },
+      {
+        "bytes": 4175984,
+        "checked_utc": "2026-12-23T23:12:51Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6161,
+        "sha256": "784e2f27f5ff126235c36576d2a838f8752437c5edcff7c90dda62dc59f69195",
+        "table": "cost_report_2018"
+      },
+      {
+        "bytes": 4159341,
+        "checked_utc": "2026-12-23T23:12:52Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6125,
+        "sha256": "26be9187e5acbfbd867ebfd863f842a22bacd6fe423a1088f252dcdbfe797ffb",
+        "table": "cost_report_2019"
+      },
+      {
+        "bytes": 4127703,
+        "checked_utc": "2026-12-23T23:12:53Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6060,
+        "sha256": "1c9eb532587ed02e4703a1bf954900dc2e886132419ec722fb101919a3680883",
+        "table": "cost_report_2020"
+      },
+      {
+        "bytes": 4133308,
+        "checked_utc": "2026-12-23T23:12:54Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6058,
+        "sha256": "9ad1c3655dab084e7c9666c2103aba6422f555b5acb1e860d5c80a572acfb6af",
+        "table": "cost_report_2021"
+      },
+      {
+        "bytes": 4132213,
+        "checked_utc": "2026-12-23T23:12:56Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6069,
+        "sha256": "4633eaa53eed156bb6480ba76c4fad426236a3b4f7a345a77f12bd511c427a4f",
+        "table": "cost_report_2022"
+      },
+      {
+        "bytes": 4155060,
+        "checked_utc": "2026-12-23T23:12:57Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6109,
+        "sha256": "0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878",
+        "table": "cost_report_2023"
+      },
+      {
+        "bytes": 4153389,
+        "checked_utc": "2026-12-23T23:12:57Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6109,
+        "sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+        "table": "cost_report_2024"
+      },
+      {
+        "bytes": 962453,
+        "checked_utc": "2026-12-23T23:12:58Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3381,
+        "sha256": "344b36d41e3f188e37fcd334c1689814018672b497f9204c837957faabf72445",
+        "table": "inpatient_provider_2013"
+      },
+      {
+        "bytes": 956447,
+        "checked_utc": "2026-12-23T23:12:58Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3359,
+        "sha256": "c3f0ddc0dcee298949f4039cfc71f011151d20a8b5028ecd4ceb4fdee6f16d3f",
+        "table": "inpatient_provider_2014"
+      },
+      {
+        "bytes": 945906,
+        "checked_utc": "2026-12-23T23:12:58Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3316,
+        "sha256": "333ceaeb5926b4635f425d4a8abf6d17b1ecbbcd87cbf49285b1da7891807827",
+        "table": "inpatient_provider_2015"
+      },
+      {
+        "bytes": 938104,
+        "checked_utc": "2026-12-23T23:12:59Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3287,
+        "sha256": "54b6a21b28096820cfc46e533029af36cbc1dc44b4a9cd534e05767c06b50b75",
+        "table": "inpatient_provider_2016"
+      },
+      {
+        "bytes": 1929466,
+        "checked_utc": "2026-12-23T23:12:59Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3257,
+        "sha256": "74dd1c18443055c08fc6a4564b920b6b43870591cfef40e27ca1eb01d42d13db",
+        "table": "inpatient_provider_2017"
+      },
+      {
+        "bytes": 1920457,
+        "checked_utc": "2026-12-23T23:13:00Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3249,
+        "sha256": "60da57d12dd1435878beb14c20e21c85bc95838c4c16d9cae5a8211369d759d2",
+        "table": "inpatient_provider_2018"
+      },
+      {
+        "bytes": 1890111,
+        "checked_utc": "2026-12-23T23:13:01Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3198,
+        "sha256": "f2bb123d8fdadcc86ee99168d9a435b070f65d6485e13f2b9718c33b5a396826",
+        "table": "inpatient_provider_2019"
+      },
+      {
+        "bytes": 1859836,
+        "checked_utc": "2026-12-23T23:13:01Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3156,
+        "sha256": "09adbac6d206e17a23e34952cb0c787b4f36166b2e3bdf4fb48d258819e22cef",
+        "table": "inpatient_provider_2020"
+      },
+      {
+        "bytes": 1844331,
+        "checked_utc": "2026-12-23T23:13:02Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3134,
+        "sha256": "e846567c3790aeebddbfac2ff664f019e07d244142cbd754e334ddaaeefaba46",
+        "table": "inpatient_provider_2021"
+      },
+      {
+        "bytes": 1833223,
+        "checked_utc": "2026-12-23T23:13:02Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3120,
+        "sha256": "fd7936a716b4973691020cb5d6775eecbe5f0365a27c8acbcbfed240381da77a",
+        "table": "inpatient_provider_2022"
+      },
+      {
+        "bytes": 1811896,
+        "checked_utc": "2026-12-23T23:13:03Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3093,
+        "sha256": "b5e74604a1ce1d5ca6ee8506595a77a0076f21aaa3e90a42c2516ed8100b4c1d",
+        "table": "inpatient_provider_2023"
+      },
+      {
+        "bytes": 1783618,
+        "checked_utc": "2026-12-23T23:13:03Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3044,
+        "sha256": "c8c556451429e3517efa4dd2c7cc9b707b2344af42ff96c284221ad1062dc705",
+        "table": "inpatient_provider_2024"
+      }
+    ],
+    "views": [
+      "cost_reports",
+      "inpatient_provider"
+    ]
+  },
+  "coverage": {
+    "data_date_range": "2011..2024"
+  },
+  "dataset_id": "cms-hospital-finance",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 76296192,
+      "name": "cms-hospital-finance.duckdb",
+      "role": "database",
+      "sha256": "bf70f4fb2b73018ae8bc02ead38763088db551a3bc146ada8b09386ca49d88fc"
+    },
+    {
+      "bytes": 153283,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "b6ce89fa535f6a0474a505e6074b6731a0714bf4df9400c01ace6c4412e42ef2"
+    }
+  ],
+  "hf_repo": "Nason/cms-hospital-finance-database",
+  "manifest_version": 2,
+  "publication": {
+    "command": "/home/inason/datapond-maintenance/cms-hospital-finance-database/.venv/lib/python3.12/site-packages/datapond_build/publish.py --db /home/inason/datapond-scratch/run-20261223-fable/hospital/build/cms-hospital-finance.duckdb --dictionary DICTIONARY.md --dataset-id cms-hospital-finance --source-manifest evidence/sources-manifest.json --build-receipt evidence/build-receipt.json --data-date-range 2011..2024 --manifest-out evidence/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+    "git_commit": "d9220534531f6a4e8e1865436c75953d8e6808ee",
+    "published_at": "2026-12-23T23:16:12Z"
+  },
+  "reader_checks": {
+    "python": {
+      "base_tables": 28,
+      "duckdb": "1.5.6",
+      "first_table": "cost_report_2011",
+      "first_table_rows": 6152
+    },
+    "r": {
+      "base_tables": 28,
+      "duckdb": "1.5.5",
+      "first_table": "cost_report_2011",
+      "first_table_rows": 6152,
+      "rscript": "/home/inason/miniconda3/envs/datapond-r/bin/Rscript"
+    }
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.usa.gov/government-works",
+    "license_name": "us-government-works"
+  },
+  "schema": {
+    "table_rows": {
+      "cost_report_2011": 6152,
+      "cost_report_2012": 6227,
+      "cost_report_2013": 6248,
+      "cost_report_2014": 6250,
+      "cost_report_2015": 6258,
+      "cost_report_2016": 6211,
+      "cost_report_2017": 6175,
+      "cost_report_2018": 6161,
+      "cost_report_2019": 6125,
+      "cost_report_2020": 6060,
+      "cost_report_2021": 6058,
+      "cost_report_2022": 6069,
+      "cost_report_2023": 6109,
+      "cost_report_2024": 6109,
+      "inpatient_provider_2013": 3381,
+      "inpatient_provider_2014": 3359,
+      "inpatient_provider_2015": 3316,
+      "inpatient_provider_2016": 3287,
+      "inpatient_provider_2017": 3257,
+      "inpatient_provider_2018": 3249,
+      "inpatient_provider_2019": 3198,
+      "inpatient_provider_2020": 3156,
+      "inpatient_provider_2021": 3134,
+      "inpatient_provider_2022": 3120,
+      "inpatient_provider_2023": 3093,
+      "inpatient_provider_2024": 3044,
+      "methodology_fields": 117,
+      "sources": 26
+    },
+    "tables": 28,
+    "technical_tables_excluded": [
+      "_columns",
+      "_metadata"
+    ],
+    "total_rows": 124949,
+    "views": [
+      "cost_reports",
+      "inpatient_provider"
+    ]
+  },
+  "sources": {
+    "access_gaps": [
+      {
+        "dataset_id": "xubh-q36u",
+        "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed.",
+        "status": "blocked-by-403",
+        "table": "hospital_general_snapshot"
+      },
+      {
+        "dataset_id": "632h-zaca",
+        "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed.",
+        "status": "blocked-by-403",
+        "table": "unplanned_visits"
+      },
+      {
+        "dataset_id": "ynj2-r877",
+        "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed.",
+        "status": "blocked-by-403",
+        "table": "complications_deaths"
+      }
+    ],
+    "catalog": "https://data.cms.gov/data.json via run-20261222-fable CMS coverage ledger; https://data.cms.gov/provider-data/data.json (via harness fetcher, 2026-12-23)",
+    "costreport_dictionary_pdf": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+    "files": {
+      "cost_report_2011": {
+        "bytes": 4151511,
+        "dataset_uuid": "0a31449d-f83f-4873-ba85-22accb8092ec",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Thu, 24 Sep 2026 19:09:41 GMT",
+        "retrieved_utc": "2026-12-23T19:53:10Z",
+        "rows": 6152,
+        "sha256": "cf893221cd007bc488dd7b99061290df7585eaebe92630c8929715f29d779086",
+        "title": "Hospital Provider Cost Report : 2011-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/b9d68c82-8adb-46f0-9d9a-d49f2b3e9319/CostReport_2011_Final.csv"
+      },
+      "cost_report_2012": {
+        "bytes": 4203668,
+        "dataset_uuid": "03e9562b-7424-430b-87d8-1901959b84d0",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Thu, 24 Sep 2026 19:13:29 GMT",
+        "retrieved_utc": "2026-12-23T19:53:17Z",
+        "rows": 6227,
+        "sha256": "d15d3af87c702d11c6e627005294f6e517719a4ef38809336873178c9c6da456",
+        "title": "Hospital Provider Cost Report : 2012-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/1ed975f4-abc2-4e71-90c2-0d81cea4c3b8/CostReport_2012_Final.csv"
+      },
+      "cost_report_2013": {
+        "bytes": 4241430,
+        "dataset_uuid": "e4d392f3-f91d-4e04-8308-33adc098cae1",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Thu, 24 Sep 2026 19:20:10 GMT",
+        "retrieved_utc": "2026-12-23T19:53:19Z",
+        "rows": 6248,
+        "sha256": "33d5a9c50c41e378750066b7b7992fb8f017a525a753921c9b8a03ffc5208685",
+        "title": "Hospital Provider Cost Report : 2013-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/33bcf4f2-fbaf-4d82-b945-f9ac40896525/CostReport_2013_Final.csv"
+      },
+      "cost_report_2014": {
+        "bytes": 4245527,
+        "dataset_uuid": "fa5caf84-7fef-453b-845f-d4e28e80d98e",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Thu, 24 Sep 2026 19:33:33 GMT",
+        "retrieved_utc": "2026-12-23T19:53:27Z",
+        "rows": 6250,
+        "sha256": "7ef533424449ea46329b5f4ba18da112254b6fa83ee0d8b60c8563c6ccf078be",
+        "title": "Hospital Provider Cost Report : 2014-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/64bbb8b4-55c1-410f-a676-afff804e571c/CostReport_2014_Final.csv"
+      },
+      "cost_report_2015": {
+        "bytes": 4241420,
+        "dataset_uuid": "56c94ab5-aafe-41d8-adc3-1c02269970c6",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Thu, 24 Sep 2026 19:43:23 GMT",
+        "retrieved_utc": "2026-12-23T19:53:28Z",
+        "rows": 6258,
+        "sha256": "769cbc20bfd7804c8b27918ad7bbeb6e6507b20612a03e437de757c3e8b0e5b9",
+        "title": "Hospital Provider Cost Report : 2015-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/ccf521c3-429e-4ac5-889d-e2e07d9b0b82/CostReport_2015_Final.csv"
+      },
+      "cost_report_2016": {
+        "bytes": 4207542,
+        "dataset_uuid": "b2af4307-65aa-40fb-a6ff-88d05a919fd2",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Thu, 24 Sep 2026 19:52:08 GMT",
+        "retrieved_utc": "2026-12-23T19:53:29Z",
+        "rows": 6211,
+        "sha256": "525baaaf2d01115bc19fa0971f73110cb70f1d71bce8f32cdb063ab4de14af8a",
+        "title": "Hospital Provider Cost Report : 2016-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/e35f9c2f-8b57-44d6-9b4d-20dc1ea3d89f/CostReport_2016_Final.csv"
+      },
+      "cost_report_2017": {
+        "bytes": 4175965,
+        "dataset_uuid": "62b6b160-3f7f-4a31-898e-996a410fc9a1",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Thu, 24 Sep 2026 19:56:16 GMT",
+        "retrieved_utc": "2026-12-23T19:53:30Z",
+        "rows": 6175,
+        "sha256": "405888ab4b9e19c0e2597b59f024f0cbaddaa0d0432682ddafbfb8493760df97",
+        "title": "Hospital Provider Cost Report : 2017-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/e708feb7-2645-4e94-8e97-7780f93d41a0/CostReport_2017_Final.csv"
+      },
+      "cost_report_2018": {
+        "bytes": 4175984,
+        "dataset_uuid": "2caad1a6-e674-47ce-84e7-d14a945e38c9",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Thu, 24 Sep 2026 20:03:21 GMT",
+        "retrieved_utc": "2026-12-23T19:53:31Z",
+        "rows": 6161,
+        "sha256": "784e2f27f5ff126235c36576d2a838f8752437c5edcff7c90dda62dc59f69195",
+        "title": "Hospital Provider Cost Report : 2018-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/e26efb20-0229-4b2a-861f-0552d9260bab/CostReport_2018_Final.csv"
+      },
+      "cost_report_2019": {
+        "bytes": 4159341,
+        "dataset_uuid": "90a10951-7457-4dc8-849d-4b344840f9c8",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Tue, 29 Sep 2026 19:25:08 GMT",
+        "retrieved_utc": "2026-12-23T19:53:35Z",
+        "rows": 6125,
+        "sha256": "26be9187e5acbfbd867ebfd863f842a22bacd6fe423a1088f252dcdbfe797ffb",
+        "title": "Hospital Provider Cost Report : 2019-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/93e2ef4e-7e38-41b8-b858-6434061194fb/CostReport_2019_Final.csv"
+      },
+      "cost_report_2020": {
+        "bytes": 4127703,
+        "dataset_uuid": "4ebc26db-f8f2-4f7e-89cd-a5bc84dcbfbd",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Tue, 29 Sep 2026 19:28:06 GMT",
+        "retrieved_utc": "2026-12-23T19:53:36Z",
+        "rows": 6060,
+        "sha256": "1c9eb532587ed02e4703a1bf954900dc2e886132419ec722fb101919a3680883",
+        "title": "Hospital Provider Cost Report : 2020-12-04",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/3751e76b-c99e-48d0-b1e5-0706d9eeaf4d/CostReport_2020_Final.csv"
+      },
+      "cost_report_2021": {
+        "bytes": 4133308,
+        "dataset_uuid": "98b7383e-ad67-44d5-a7d8-0a80a92a72c1",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Fri, 02 Oct 2026 13:22:05 GMT",
+        "retrieved_utc": "2026-12-23T19:53:38Z",
+        "rows": 6058,
+        "sha256": "9ad1c3655dab084e7c9666c2103aba6422f555b5acb1e860d5c80a572acfb6af",
+        "title": "Hospital Provider Cost Report : 2021-12-05",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/8b21076c-309e-4eff-a3fe-bd11dff527ca/CostReport_2021_Final.csv"
+      },
+      "cost_report_2022": {
+        "bytes": 4132213,
+        "dataset_uuid": "8457c184-a531-40db-8597-2497fec80c7a",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Fri, 02 Oct 2026 13:25:59 GMT",
+        "retrieved_utc": "2026-12-23T19:53:43Z",
+        "rows": 6069,
+        "sha256": "4633eaa53eed156bb6480ba76c4fad426236a3b4f7a345a77f12bd511c427a4f",
+        "title": "Hospital Provider Cost Report : 2022-12-06",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/1be4ec08-6d9d-4e05-b871-c4d74fe81089/CostReport_2022_Final.csv"
+      },
+      "cost_report_2023": {
+        "bytes": 4155060,
+        "dataset_uuid": "f08d4c46-c0e4-4bcb-a54a-c62c87d59251",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Fri, 02 Oct 2026 13:37:10 GMT",
+        "retrieved_utc": "2026-12-23T19:53:44Z",
+        "rows": 6109,
+        "sha256": "0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878",
+        "title": "Hospital Provider Cost Report : 2023-12-06",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/e48e1326-aeeb-4ad4-acf6-a506871b6d20/CostReport_2023_Final.csv"
+      },
+      "cost_report_2024": {
+        "bytes": 4153389,
+        "dataset_uuid": "44060663-47d8-4ced-a115-b53b4c270acb",
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+        "last_modified": "Fri, 02 Oct 2026 13:38:16 GMT",
+        "retrieved_utc": "2026-12-23T19:52:11Z",
+        "rows": 6109,
+        "sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+        "title": "Hospital Provider Cost Report : 2024-01-02",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/46b1f5a0-a9dd-4431-beee-2ee7194b4135/CostReport_2024_Final.csv"
+      },
+      "inpatient_provider_2013": {
+        "bytes": 962453,
+        "dataset_uuid": "c5a33eaf-a076-4513-b057-4d10803deca8",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary-2013-2016",
+        "last_modified": "Thu, 30 May 2024 20:24:00 GMT",
+        "retrieved_utc": "2026-12-23T19:53:45Z",
+        "rows": 3381,
+        "sha256": "344b36d41e3f188e37fcd334c1689814018672b497f9204c837957faabf72445",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2013-12-02",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/26990132-59b8-4de0-ba6e-811a756ff0c3/MUP_INP_RY24_P04_V10_DY13_Prv.CSV"
+      },
+      "inpatient_provider_2014": {
+        "bytes": 956447,
+        "dataset_uuid": "b685142b-cc56-4ff1-98f1-06bddf2787f1",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary-2013-2016",
+        "last_modified": "Thu, 30 May 2024 20:19:21 GMT",
+        "retrieved_utc": "2026-12-23T19:53:47Z",
+        "rows": 3359,
+        "sha256": "c3f0ddc0dcee298949f4039cfc71f011151d20a8b5028ecd4ceb4fdee6f16d3f",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2014-12-02",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/9c770459-6517-4763-ad3e-991ddf7c5d9f/MUP_INP_RY24_P04_V10_DY14_Prv.CSV"
+      },
+      "inpatient_provider_2015": {
+        "bytes": 945906,
+        "dataset_uuid": "5cae9291-4be8-4e3c-94f6-27aaf20c9ded",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary-2013-2016",
+        "last_modified": "Thu, 30 May 2024 20:02:20 GMT",
+        "retrieved_utc": "2026-12-23T19:53:48Z",
+        "rows": 3316,
+        "sha256": "333ceaeb5926b4635f425d4a8abf6d17b1ecbbcd87cbf49285b1da7891807827",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2015-12-02",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/1f667627-0c55-4237-b8e1-6545f9d43e75/MUP_INP_RY24_P04_V10_DY15_Prv.CSV"
+      },
+      "inpatient_provider_2016": {
+        "bytes": 938104,
+        "dataset_uuid": "f0fb93a4-3475-42de-b264-9a1e785f1ea4",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary-2013-2016",
+        "last_modified": "Thu, 30 May 2024 19:21:11 GMT",
+        "retrieved_utc": "2026-12-23T19:53:49Z",
+        "rows": 3287,
+        "sha256": "54b6a21b28096820cfc46e533029af36cbc1dc44b4a9cd534e05767c06b50b75",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2016-12-02",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/16a75a1e-060b-42dd-b647-a7536eb0373c/MUP_INP_RY24_P04_V10_DY16_Prv.CSV"
+      },
+      "inpatient_provider_2017": {
+        "bytes": 1929466,
+        "dataset_uuid": "be4e1a28-8afe-40c3-8d8f-6dba7c539b64",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary",
+        "last_modified": "Thu, 30 May 2024 18:22:11 GMT",
+        "retrieved_utc": "2026-12-23T19:53:50Z",
+        "rows": 3257,
+        "sha256": "74dd1c18443055c08fc6a4564b920b6b43870591cfef40e27ca1eb01d42d13db",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2017-12-02",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/c016da49-525e-4c64-adc8-4bef70eabf32/MUP_INP_RY24_P04_V10_DY17_Prv.CSV"
+      },
+      "inpatient_provider_2018": {
+        "bytes": 1920457,
+        "dataset_uuid": "f8f65555-1540-44ef-9808-a64f29b15570",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary",
+        "last_modified": "Thu, 30 May 2024 18:14:10 GMT",
+        "retrieved_utc": "2026-12-23T19:53:50Z",
+        "rows": 3249,
+        "sha256": "60da57d12dd1435878beb14c20e21c85bc95838c4c16d9cae5a8211369d759d2",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2018-12-02",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/7bb03a80-a0ed-4fd9-a7c8-c851c70d484b/MUP_INP_RY24_P04_V10_DY18_Prv.CSV"
+      },
+      "inpatient_provider_2019": {
+        "bytes": 1890111,
+        "dataset_uuid": "c349419e-3c6a-419e-8c74-0641b64cca12",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary",
+        "last_modified": "Thu, 30 May 2024 18:09:41 GMT",
+        "retrieved_utc": "2026-12-23T19:53:51Z",
+        "rows": 3198,
+        "sha256": "f2bb123d8fdadcc86ee99168d9a435b070f65d6485e13f2b9718c33b5a396826",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2019-12-02",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/1c1f6004-9fe2-43d0-907c-203322cd40e7/MUP_INP_RY24_P04_V10_DY19_Prv.CSV"
+      },
+      "inpatient_provider_2020": {
+        "bytes": 1859836,
+        "dataset_uuid": "d7b2810d-ac10-498f-8794-1c3d9f72ee96",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary",
+        "last_modified": "Thu, 30 May 2024 18:00:56 GMT",
+        "retrieved_utc": "2026-12-23T19:53:52Z",
+        "rows": 3156,
+        "sha256": "09adbac6d206e17a23e34952cb0c787b4f36166b2e3bdf4fb48d258819e22cef",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2020-12-02",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/c2f4c3df-c7ec-4402-8064-7f7d2586ba56/MUP_INP_RY24_P04_V10_DY20_Prv.CSV"
+      },
+      "inpatient_provider_2021": {
+        "bytes": 1844331,
+        "dataset_uuid": "c7e1501c-a770-4e2a-beb6-32b3525491a7",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary",
+        "last_modified": "Thu, 30 May 2024 17:50:33 GMT",
+        "retrieved_utc": "2026-12-23T19:53:52Z",
+        "rows": 3134,
+        "sha256": "e846567c3790aeebddbfac2ff664f019e07d244142cbd754e334ddaaeefaba46",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2021-12-02",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/ef80e842-4949-46e8-ab66-0c4c4310d400/MUP_INP_RY24_P04_V10_DY21_Prv.CSV"
+      },
+      "inpatient_provider_2022": {
+        "bytes": 1833223,
+        "dataset_uuid": "cc73e77b-7367-48c9-b766-fafefe3f8ffa",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary",
+        "last_modified": "Fri, 24 May 2024 17:19:50 GMT",
+        "retrieved_utc": "2026-12-23T19:53:53Z",
+        "rows": 3120,
+        "sha256": "fd7936a716b4973691020cb5d6775eecbe5f0365a27c8acbcbfed240381da77a",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2022-12-01",
+        "url": "https://data.cms.gov/sites/default/files/2024-05/e95428bb-00a6-46e2-9be2-ffd9c6fe5186/MUP_INP_RY24_P04_V10_DY22_Prv.CSV"
+      },
+      "inpatient_provider_2023": {
+        "bytes": 1811896,
+        "dataset_uuid": "ad17abc4-0e93-4828-bba5-e8f39ddafbdb",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary",
+        "last_modified": "Wed, 14 May 2025 20:53:07 GMT",
+        "retrieved_utc": "2026-12-23T19:53:56Z",
+        "rows": 3093,
+        "sha256": "b5e74604a1ce1d5ca6ee8506595a77a0076f21aaa3e90a42c2516ed8100b4c1d",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2023-12-01",
+        "url": "https://data.cms.gov/sites/default/files/2025-05/10e4b7e9-40c5-437b-b4d6-61801b6681f2/MUP_INP_RY25_P04_V10_DY23_Prv.CSV"
+      },
+      "inpatient_provider_2024": {
+        "bytes": 1783618,
+        "dataset_uuid": "ee6fb1a5-39b9-46b3-a980-a7284551a732",
+        "dictionary": "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-dictionary",
+        "last_modified": "Fri, 10 Apr 2026 15:14:18 GMT",
+        "retrieved_utc": "2026-12-23T19:53:56Z",
+        "rows": 3044,
+        "sha256": "c8c556451429e3517efa4dd2c7cc9b707b2344af42ff96c284221ad1062dc705",
+        "title": "Medicare Inpatient Hospitals - by Provider : 2024-01-01",
+        "url": "https://data.cms.gov/sites/default/files/2026-04/d9525c59-002b-45b3-af22-c81061a62dcd/mup_inp_ry26_p04_v10_dy24_prv.csv"
+      }
+    },
+    "frozen_utc": "2026-12-23T19:53:56Z",
+    "landing": [
+      "https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report",
+      "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider"
+    ],
+    "methodology": [
+      "https://data.cms.gov/resources/hospital-provider-cost-report-methodology",
+      "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-methodology"
+    ],
+    "raw_retained": "gzipped under sources/ in this repo (deterministic gzip, roundtrip-verified to the pinned sha256)"
+  },
+  "verified": {
+    "data_revision": "8f9399b850d0e232f9156ecc4705b35950ef7406",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "cms-hospital-finance.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "8fac3ac4fec07e9ff20bd51e7f3caa16d770fcc2",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cms-hospital-finance-database/resolve/8fac3ac4fec07e9ff20bd51e7f3caa16d770fcc2/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/cms-hospital-finance-database/resolve/8fac3ac4fec07e9ff20bd51e7f3caa16d770fcc2/README.md",
+      "cms-hospital-finance.duckdb": "https://huggingface.co/datasets/Nason/cms-hospital-finance-database/resolve/8fac3ac4fec07e9ff20bd51e7f3caa16d770fcc2/cms-hospital-finance.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/cms-hospital-finance-database/resolve/8fac3ac4fec07e9ff20bd51e7f3caa16d770fcc2/release-manifest.json"
+    },
+    "verified_at": "2026-12-23T23:18:00Z"
+  }
+}

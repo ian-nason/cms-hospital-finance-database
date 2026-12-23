@@ -1,0 +1,29 @@
+Client checks on the PUBLISHED bytes (2026-12-23 UTC)
+Release revision (card commit): 8fac3ac4fec07e9ff20bd51e7f3caa16d770fcc2
+Data commit: 8f9399b850d0e232f9156ecc4705b35950ef7406
+Sources commit: 26af2fc42bd9de724206a1f948c3161bf58ea575 (27 objects: 26 gzips + plan.json, exact identity verified)
+
+1) Anonymous (tokenless) curl download at the pinned release revision:
+   cms-hospital-finance.duckdb -> 76,296,192 bytes,
+   sha256 bf70f4fb2b73018ae8bc02ead38763088db551a3bc146ada8b09386ca49d88fc
+   == build receipt exactly.
+
+2) Python released stack (uv run --with datapond==0.1.8 --with "duckdb<2.1";
+   resolved duckdb 2.0.1), read_only open of the downloaded file:
+   - 28 base tables (26 edition tables + sources + methodology_fields),
+     views: cost_reports, inpatient_provider
+   - cost_report_2024 = 6,109 rows; sources = 26 rows; methodology_fields
+     mapped = 117
+   - semantic trap: rpt_rec_num 773939 -> Provider CCN '070040' (leading zero
+     preserved), 'HEBREW HOME & HOSPITAL'  PASS
+   - negative Net Income rows 2024 = 1,928 (preserved)  PASS
+   - cost_reports view = 86,212 rows; inpatient_provider view: all 3,381
+     CY2013 rows have NULL chronic-condition columns (schema change, documented)  PASS
+
+3) R released stack (/home/inason/miniconda3/envs/datapond-r/bin/Rscript,
+   duckdb 1.5.5, env -i):
+   - 28 base tables; cost_report_2024 = 6,109; sources = 26; same trap row
+     PASS; cost_reports view = 86,212  PASS
+
+Pre-promotion reader checks recorded in release-manifest.json:
+python duckdb 1.5.6 and R duckdb 1.5.5 both opened the actual file.
