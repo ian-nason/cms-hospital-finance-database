@@ -1,6 +1,6 @@
 {
  "sql_file": "/home/inason/datapond-scratch/run-20261226-fable/hospital/replay/hospital-time.sql",
- "time": "2026-12-26T17:36:53.007427+00:00",
+ "time": "2026-12-26T17:44:57.982621+00:00",
  "queries": [
   {
    "sql": "create temp table svc as select rndrng_prvdr_ccn ccn,count(*) n,sum(tot_dschrgs::int) ds,sum(tot_dschrgs::int * avg_mdcr_pymt_amt::double) payment from pay.inpatient_2024 group by 1",

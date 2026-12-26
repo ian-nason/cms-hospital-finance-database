@@ -3,7 +3,7 @@
 -- Expected results: examples/expected-results/hospital-quality-linkage.json
 -- (replayed 2026-12-26 against the pinned revisions below, fresh DuckDB session).
 LOAD httpfs;
-ATTACH 'https://huggingface.co/datasets/Nason/cms-hospital-finance-database/resolve/5621751503006f1497f8e091f194eb671520c776/cms-hospital-finance.duckdb' AS fin (READ_ONLY);
+ATTACH 'https://huggingface.co/datasets/Nason/cms-hospital-finance-database/resolve/f9aa0f0726e761eb32f213017a6d9b825a31a76c/cms-hospital-finance.duckdb' AS fin (READ_ONLY);
 ATTACH 'https://huggingface.co/datasets/Nason/cms-hospital-payments-database/resolve/44bef6a855e84bde5dc603ffeaf5d3cda9a4423b/cms-hospital-payments.duckdb' AS pay (READ_ONLY);
 create temp table svc as select rndrng_prvdr_ccn ccn,count(*) n,sum(tot_dschrgs::int) ds,sum(tot_dschrgs::int * avg_mdcr_pymt_amt::double) payment from pay.inpatient_2024 group by 1;
 

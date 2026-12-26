@@ -2,16 +2,15 @@
 
 ## 1.1.0 (2026-12-26)
 
-- Care Compare quality tables added, closing the 2026-12-23 labeled access
-  gap: `hospital_general_snapshot` (xubh-q36u, 5,435 facilities, one row per
-  CCN), `unplanned_visits` (632h-zaca, 67,018 rows, 14 measures) and
+- Care Compare quality tables added, completing the quality tables planned
+  in 1.0.0: `hospital_general_snapshot` (xubh-q36u, 5,435 facilities, one row
+  per CCN), `unplanned_visits` (632h-zaca, 67,018 rows, 14 measures) and
   `complications_deaths` (ynj2-r877, 95,740 rows, 20 measures), exact VARCHAR
   copies keyed on Facility ID x Measure ID x reporting window, plus the
   `quality_measures` UNION BY NAME view. Files retrieved 2026-12-26 from the
-  official provider-data distribution URLs (HTTP 200 to this client's plain
-  GETs), byte-identical to the independent 2026-12-26 recovery, and confirmed
-  current against the provider-data metastore (catalog editions 2026-10-26 /
-  2026-10-20 / 2026-11-20).
+  official provider-data distribution URLs, verified byte-for-byte against an
+  independent recovery, and confirmed current against the provider-data
+  catalog (editions as published 2026-10-26 / 2026-10-20 / 2026-11-20).
 - Derived DATE columns `start_date_parsed` / `end_date_parsed` on the two
   measure tables (parsed from the verbatim MM/DD/YYYY `Start Date` /
   `End Date`, which stay unchanged) with a fail-closed parse gate - the only
@@ -35,6 +34,6 @@
   VARCHAR copies with per-file identity, dual-reader and semantic gates.
 - `methodology_fields`: all 117 cost-report columns mapped to HCRIS
   worksheet/line/column references from the pinned CMS data dictionary PDF.
-- Labeled access gap: Care Compare quality files (xubh-q36u, 632h-zaca,
-  ynj2-r877) not included - data.cms.gov/provider-data served HTTP 403 to
-  this client's plain GETs on 2026-12-23 (details in `plan.json`).
+- Care Compare quality files (xubh-q36u, 632h-zaca, ynj2-r877) not included
+  in this release (source-availability gap at build time, recorded in the
+  frozen plan); added in 1.1.0.
