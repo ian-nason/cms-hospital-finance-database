@@ -1,29 +1,31 @@
-Client checks on the PUBLISHED bytes (2026-12-23 UTC)
-Release revision (card commit): 8fac3ac4fec07e9ff20bd51e7f3caa16d770fcc2
-Data commit: 8f9399b850d0e232f9156ecc4705b35950ef7406
-Sources commit: 26af2fc42bd9de724206a1f948c3161bf58ea575 (27 objects: 26 gzips + plan.json, exact identity verified)
+Client checks on the PUBLISHED bytes (2026-12-26 UTC)
+Release revision (card commit): 5621751503006f1497f8e091f194eb671520c776
+Data commit: 76662c831c1c13bb8c33993c6c85efdd4c87bbee
+Sources commit: 362cb01cc7152c2b6ffe5f53430c115ffcb66914 (30 objects: 29 gzips + plan.json, exact identity verified)
 
 1) Anonymous (tokenless) curl download at the pinned release revision:
-   cms-hospital-finance.duckdb -> 76,296,192 bytes,
-   sha256 bf70f4fb2b73018ae8bc02ead38763088db551a3bc146ada8b09386ca49d88fc
-   == build receipt exactly.
+   cms-hospital-finance.duckdb -> 82,587,648 bytes,
+   sha256 9e716e3d7d75e0798d12b766f1d2469578abcedcd15a7f349f380f23cecf4c83
+   == build receipt exactly; byte-identical to the local build output (cmp).
 
-2) Python released stack (uv run --with datapond==0.1.8 --with "duckdb<2.1";
-   resolved duckdb 2.0.1), read_only open of the downloaded file:
-   - 28 base tables (26 edition tables + sources + methodology_fields),
-     views: cost_reports, inpatient_provider
-   - cost_report_2024 = 6,109 rows; sources = 26 rows; methodology_fields
-     mapped = 117
-   - semantic trap: rpt_rec_num 773939 -> Provider CCN '070040' (leading zero
-     preserved), 'HEBREW HOME & HOSPITAL'  PASS
-   - negative Net Income rows 2024 = 1,928 (preserved)  PASS
-   - cost_reports view = 86,212 rows; inpatient_provider view: all 3,381
-     CY2013 rows have NULL chronic-condition columns (schema change, documented)  PASS
+2) Pre-upload reader checks (datapond-build 0.1.8 publish_release, recorded in
+   release-manifest.json): python duckdb 1.5.6 and R duckdb 1.5.5 both opened
+   the actual output file, counted 31 base tables and agreed on
+   complications_deaths = 95,740 rows.
 
-3) R released stack (/home/inason/miniconda3/envs/datapond-r/bin/Rscript,
-   duckdb 1.5.5, env -i):
-   - 28 base tables; cost_report_2024 = 6,109; sources = 26; same trap row
-     PASS; cost_reports view = 86,212  PASS
+3) Fresh anonymous DuckDB sessions over httpfs at the pinned revision replayed
+   the two audit linkage analyses (examples/hospital-quality-linkage.sql,
+   examples/hospital-quality-periods.sql); every cell matched the audit's
+   controls (controls/hospital.json, controls/hospital-time.json of
+   codex-audit-20261223), including 2,772 eligible -> 2,744 linked -> 2,737
+   scored -> 849 exact-window (383 R / 466 U), medians -2.046% / +0.7199%,
+   service-line coverage 70.257% / 71.8144%, and the single CCN 110209
+   exception (+1 discharge, +$8,795).
 
-Pre-promotion reader checks recorded in release-manifest.json:
-python duckdb 1.5.6 and R duckdb 1.5.5 both opened the actual file.
+4) viewer: false present in the card front matter at the pinned revision.
+
+5) Carried-table identity: all 26 source tables and methodology_fields are
+   byte-logically identical to the 2026-12-23 release at pin 8fac3ac4 (order-
+   free full-table multiset digests over all columns; rowcounts equal);
+   sources keeps its original 26 rows unchanged and adds the 3 Care Compare
+   pins (29 rows).

@@ -1,15 +1,15 @@
 repo: Nason/cms-hospital-finance-database
 file: cms-hospital-finance.duckdb
-pretty_name: CMS Hospital Finance - Cost Reports (2011-2024) & Inpatient Provider Totals (2013-2024)
+pretty_name: CMS Hospital Finance - Cost Reports (FY2011-FY2024 editions), Inpatient Provider Totals (2013-2024) & Care Compare Quality
 license: other
 license_name: us-government-works
 license_link: https://www.usa.gov/government-works
-tags: [cms, medicare, hospital, cost-report, hcris, uncompensated-care, operating-margin, ccn, finance, utilization, healthcare, public-data, duckdb]
+tags: [cms, medicare, hospital, cost-report, hcris, uncompensated-care, operating-margin, ccn, finance, utilization, care-compare, quality-measures, readmission, healthcare, public-data, duckdb]
 size_category: 100K<n<1M
 alias: db
 intro: |
-  Hospital finance from the two public CMS families that are exact annual
-  files, each edition its own exact-copy table:
+  Hospital finance and quality from three public CMS families that are exact
+  official files, each edition its own exact-copy table:
 
   * `cost_report_2011` ... `cost_report_2024` - **Hospital Provider Cost
     Report** (HCRIS worksheet extract, 14 fiscal-year editions, 117 columns).
@@ -25,19 +25,50 @@ intro: |
     provider totals - the independent control grain for the
     by-provider-and-service product (`Nason/cms-hospital-payments-database`).
     [Official source](https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider).
+  * `hospital_general_snapshot`, `unplanned_visits`,
+    `complications_deaths` - **Care Compare** hospital quality files from
+    [data.cms.gov/provider-data](https://data.cms.gov/provider-data/):
+    Hospital General Information (dataset
+    [xubh-q36u](https://data.cms.gov/provider-data/dataset/xubh-q36u), 5,435
+    facilities, one row per CCN), Unplanned Hospital Visits - Hospital
+    ([632h-zaca](https://data.cms.gov/provider-data/dataset/632h-zaca),
+    67,018 rows, 14 measures including the hybrid hospital-wide readmission
+    measure `Hybrid_HWR`) and Complications and Deaths - Hospital
+    ([ynj2-r877](https://data.cms.gov/provider-data/dataset/ynj2-r877),
+    95,740 rows, 20 measures including `Hybrid_HWM`, mortality and PSI
+    measures). Measure tables are keyed on `Facility ID` x `Measure ID` x
+    reporting window (`Start Date`/`End Date`); the `quality_measures` view
+    UNIONs both BY NAME.
 
   Every source column is an exact VARCHAR copy under its source name (CCNs
   keep leading zeros; blanks '' are empty worksheet cells or CMS suppression,
   never zero; negative filed values preserved), plus row provenance
-  `source_edition` and `source_dataset_id`. The `sources` table pins all 26
-  official files (URL, SHA-256, bytes, Last-Modified, retrieval instant,
-  grain, data-api row-count corroboration). The `methodology_fields` table
+  `source_edition` and `source_dataset_id`. The only derived columns in the
+  database are `start_date_parsed` / `end_date_parsed` (DATE) on the two
+  Care Compare measure tables, parsed from the verbatim MM/DD/YYYY
+  `Start Date` / `End Date` columns, which are kept unchanged. The `sources`
+  table pins all 29 official files (URL, SHA-256, bytes, Last-Modified,
+  retrieval instant, grain, data-api row-count corroboration where the
+  catalog provides it). The `methodology_fields` table
   maps all 117 cost-report columns to their HCRIS worksheet/line/column
   references parsed from the pinned CMS data dictionary PDF - every
-  cost-report field is a methodology-derived worksheet extract. Two views
-  (`cost_reports`, `inpatient_provider`) UNION the editions BY NAME with
-  normalized column names and add `data_year` / `source_table` - names only,
-  values untouched.
+  cost-report field is a methodology-derived worksheet extract. Three views
+  (`cost_reports`, `inpatient_provider`, `quality_measures`) UNION the
+  editions BY NAME with normalized column names and add `data_year` /
+  `source_table` - names only, values untouched.
+
+  **Edition labels are publication dates, not reporting periods.** Cost-report
+  editions FY2011-FY2024 group reports by the federal fiscal year of the
+  filing, but each report row carries its own fiscal period: the FY2024
+  edition contains 2,557 reports whose fiscal years end in calendar 2025, the
+  latest on 2025-10-31. Care Compare tables are dated editions of a current
+  publication (editions as published 2026-10-26 / 2026-10-20 / 2026-11-20 per
+  the provider-data catalog, retrieved 2026-12-26) and each measure row
+  carries its own reporting window - for example the hybrid hospital-wide
+  readmission measure (`Hybrid_HWR`) in this edition covers July 1, 2024 -
+  June 30, 2025, while mortality and PSI windows differ by measure. Align on
+  `start_date_parsed` / `end_date_parsed` explicitly; never treat an edition
+  label as the period measured.
 
   **Multiple reports per hospital are real**: cost reports are keyed by
   `rpt_rec_num`, and a CCN can file several reports in one year (short fiscal
@@ -47,15 +78,11 @@ intro: |
   published `*_Final.csv` annual files (no per-row status column exists).
   In the `inpatient_provider` view, chronic-condition percentage columns are
   NULL for 2013-2016 because those editions do not carry them (schema change
-  in 2017), not because values were suppressed.
-
-  **Not included (labeled access gap, 2026-12-23)**: the three Care Compare
-  quality files (Hospital General Information xubh-q36u, Unplanned Hospital
-  Visits 632h-zaca, Complications and Deaths ynj2-r877).
-  data.cms.gov/provider-data answered HTTP 403 to this build client's plain
-  ordinary GETs while serving the same URLs to another plain client the same
-  day; rather than disguise the client, the release ships without them. They
-  remain planned quality-history tables for a follow-up revision.
+  in 2017), not because values were suppressed. In the Care Compare measure
+  tables, `Score`/`Denominator` carry `Not Available` with footnote codes
+  where a measure is suppressed or not reported - preserved verbatim, never
+  zero; `hospital_general_snapshot` is a dated current snapshot, so
+  historical ownership or CCN changes cannot be reconstructed from it.
 quick_start_sql: |
   -- FY2024 operating margin inputs for one hospital (CCN is TEXT, dollar
   -- fields CAST on use; several reports per CCN are possible - key on
@@ -70,15 +97,19 @@ quick_start_sql: |
 footer: |
   ## Coverage and joins
 
-  Coverage is every published edition of both families in the official
-  data.cms.gov catalog at the 2026-12-23 retrieval: cost reports FY2011-FY2024
-  (the FY2024 file is the October 2026 release), inpatient provider totals
-  CY2013-CY2024. Join cost reports to provider totals and to
-  `Nason/cms-hospital-payments-database` on CCN
-  (`"Provider CCN"` = `Rndrng_Prvdr_CCN`, TEXT, six characters, leading zeros
-  preserved); fiscal-year cost reports overlap calendar-year PUFs - align
-  periods explicitly. Do not estimate total hospital revenue by summing
-  Medicare by-service payments; use the cost report income statement, and use
+  Coverage is every published edition of the two finance families in the
+  official data.cms.gov catalog at the 2026-12-23 retrieval - cost-report
+  editions FY2011-FY2024 (the FY2024 file is the October 2026 release;
+  report fiscal-year end dates run through 2025-10-31) and inpatient
+  provider totals CY2013-CY2024 - plus the current editions of the three
+  Care Compare files at the 2026-12-26 retrieval, whose measure reporting
+  windows extend through 2025-06-30. Join cost reports to provider totals,
+  to `Nason/cms-hospital-payments-database` and to the Care Compare tables
+  on CCN (`"Provider CCN"` = `Rndrng_Prvdr_CCN` = `"Facility ID"`, TEXT, six
+  characters, leading zeros preserved); fiscal-year cost reports overlap
+  calendar-year PUFs and measure-specific quality windows - align periods
+  explicitly. Do not estimate total hospital revenue by summing Medicare
+  by-service payments; use the cost report income statement, and use
   provider totals as the independent Medicare inpatient control.
 
   Reproducible build, pinned sources and receipts:

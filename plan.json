@@ -1,7 +1,7 @@
 {
  "dataset_id": "cms-hospital-finance",
- "frozen_utc": "2026-12-23T19:53:56Z",
- "catalog": "https://data.cms.gov/data.json via run-20261222-fable CMS coverage ledger; https://data.cms.gov/provider-data/data.json (via harness fetcher, 2026-12-23)",
+ "frozen_utc": "2026-12-26T17:26:01Z",
+ "catalog": "https://data.cms.gov/data.json via run-20261222-fable CMS coverage ledger; https://data.cms.gov/provider-data/data.json (via harness fetcher, 2026-12-23); https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/{xubh-q36u,632h-zaca,ynj2-r877} (this client, HTTP 200, 2026-12-26)",
  "landing_cost": "https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report",
  "landing_prov": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider",
  "methodology_cost": "https://data.cms.gov/resources/hospital-provider-cost-report-methodology",
@@ -483,28 +483,9 @@
    "found": true
   }
  },
- "n_files": 26,
- "total_rows": 124806,
- "access_gaps": [
-  {
-   "dataset_id": "xubh-q36u",
-   "table": "hospital_general_snapshot",
-   "status": "blocked-by-403",
-   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
-  },
-  {
-   "dataset_id": "632h-zaca",
-   "table": "unplanned_visits",
-   "status": "blocked-by-403",
-   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
-  },
-  {
-   "dataset_id": "ynj2-r877",
-   "table": "complications_deaths",
-   "status": "blocked-by-403",
-   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
-  }
- ],
+ "n_files": 29,
+ "total_rows": 292999,
+ "access_gaps": [],
  "controls": [
   {
    "table": "cost_report_2024",
@@ -547,6 +528,72 @@
    "name": "2024 provider totals: total discharges conserved",
    "sql": "SELECT CAST(sum(TRY_CAST(Tot_Dschrgs AS BIGINT)) AS BIGINT) FROM inpatient_provider_2024",
    "want": 6904504
+  },
+  {
+   "table": "hospital_general_snapshot",
+   "name": "snapshot: one row per CCN (distinct Facility ID = rows)",
+   "sql": "SELECT count(DISTINCT \"Facility ID\") FROM hospital_general_snapshot",
+   "want": 5435
+  },
+  {
+   "table": "unplanned_visits",
+   "name": "unplanned visits: one row per Facility ID x Measure ID this edition",
+   "sql": "SELECT count(*) FROM (SELECT \"Facility ID\", \"Measure ID\" FROM unplanned_visits GROUP BY 1, 2)",
+   "want": 67018
+  },
+  {
+   "table": "unplanned_visits",
+   "name": "unplanned visits: 14 distinct measures",
+   "sql": "SELECT count(DISTINCT \"Measure ID\") FROM unplanned_visits",
+   "want": 14
+  },
+  {
+   "table": "unplanned_visits",
+   "name": "Hybrid_HWR rows (one per facility)",
+   "sql": "SELECT count(*) FROM unplanned_visits WHERE \"Measure ID\" = 'Hybrid_HWR'",
+   "want": 4787
+  },
+  {
+   "table": "unplanned_visits",
+   "name": "Hybrid_HWR numeric scores",
+   "sql": "SELECT count(*) FROM unplanned_visits WHERE \"Measure ID\" = 'Hybrid_HWR' AND TRY_CAST(Score AS DOUBLE) IS NOT NULL",
+   "want": 4308
+  },
+  {
+   "table": "unplanned_visits",
+   "name": "Hybrid_HWR single reporting window this edition",
+   "sql": "SELECT count(DISTINCT \"Start Date\" || '..' || \"End Date\") FROM unplanned_visits WHERE \"Measure ID\" = 'Hybrid_HWR'",
+   "want": 1
+  },
+  {
+   "table": "unplanned_visits",
+   "name": "all reporting-window dates parse as MM/DD/YYYY (0 failures)",
+   "sql": "SELECT count(*) FROM unplanned_visits WHERE try_strptime(\"Start Date\", '%m/%d/%Y') IS NULL OR try_strptime(\"End Date\", '%m/%d/%Y') IS NULL",
+   "want": 0
+  },
+  {
+   "table": "complications_deaths",
+   "name": "complications/deaths: 20 distinct measures",
+   "sql": "SELECT count(DISTINCT \"Measure ID\") FROM complications_deaths",
+   "want": 20
+  },
+  {
+   "table": "complications_deaths",
+   "name": "complications/deaths: one row per Facility ID x Measure ID this edition",
+   "sql": "SELECT count(*) FROM (SELECT \"Facility ID\", \"Measure ID\" FROM complications_deaths GROUP BY 1, 2)",
+   "want": 95740
+  },
+  {
+   "table": "complications_deaths",
+   "name": "Hybrid_HWM numeric scores",
+   "sql": "SELECT count(*) FROM complications_deaths WHERE \"Measure ID\" = 'Hybrid_HWM' AND TRY_CAST(Score AS DOUBLE) IS NOT NULL",
+   "want": 4245
+  },
+  {
+   "table": "complications_deaths",
+   "name": "all reporting-window dates parse as MM/DD/YYYY (0 failures)",
+   "sql": "SELECT count(*) FROM complications_deaths WHERE try_strptime(\"Start Date\", '%m/%d/%Y') IS NULL OR try_strptime(\"End Date\", '%m/%d/%Y') IS NULL",
+   "want": 0
   }
  ],
  "files": [
@@ -4666,6 +4713,256 @@
    "landing_page": "https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report",
    "methodology_page": "https://data.cms.gov/resources/hospital-provider-cost-report-methodology",
    "suppression_note": "No small-cell suppression: the file is a worksheet extract of each filed cost report. Blank '' means the worksheet cell was empty/not applicable, never zero. Negative and zero financial values are real filed values and are preserved."
+  },
+  {
+   "role": "pdc_measure",
+   "title": "Unplanned Hospital Visits - Hospital",
+   "edition": "2026-10-20",
+   "data_year": null,
+   "table": "unplanned_visits",
+   "dataset_uuid": "632h-zaca",
+   "api_uuids": [],
+   "url": "https://data.cms.gov/provider-data/sites/default/files/resources/30edc1d0417a34b58affcc2495a02b0a_1792599927/Unplanned_Hospital_Visits-Hospital.csv",
+   "file": "Unplanned_Hospital_Visits-Hospital.csv",
+   "bytes": 18761989,
+   "sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7",
+   "last_modified": "Wed, 21 Oct 2026 16:43:21 GMT",
+   "retrieved_utc": "2026-12-26T17:26:01Z",
+   "catalog_modified": "2026-10-20",
+   "catalog_released": "2026-11-12",
+   "period": null,
+   "encoding": "utf-8",
+   "rows": 67018,
+   "cols": 20,
+   "header": [
+    "Facility ID",
+    "Facility Name",
+    "Address",
+    "City/Town",
+    "State",
+    "ZIP Code",
+    "County/Parish",
+    "Telephone Number",
+    "Measure ID",
+    "Measure Name",
+    "Compared to National",
+    "Denominator",
+    "Score",
+    "Lower Estimate",
+    "Higher Estimate",
+    "Number of Patients",
+    "Number of Patients Returned",
+    "Footnote",
+    "Start Date",
+    "End Date"
+   ],
+   "grain": [
+    "Facility ID",
+    "Measure ID",
+    "Start Date",
+    "End Date"
+   ],
+   "grain_stats": [
+    {
+     "key": [
+      "Facility ID",
+      "Measure ID",
+      "Start Date",
+      "End Date"
+     ],
+     "n_keys": 67018,
+     "dup_keys": 0,
+     "max_mult": 1
+    },
+    {
+     "key": [
+      "Facility ID",
+      "Measure ID"
+     ],
+     "n_keys": 67018,
+     "dup_keys": 0,
+     "max_mult": 1
+    }
+   ],
+   "report_status": null,
+   "api_total_rows": null,
+   "api_rows_match": null,
+   "api_sample_row": null,
+   "dictionary": null,
+   "derived_date_cols": {
+    "start_date_parsed": "Start Date",
+    "end_date_parsed": "End Date"
+   },
+   "derived_unparseable": 0,
+   "landing_page": "https://data.cms.gov/provider-data/dataset/632h-zaca",
+   "methodology_page": "https://qualitynet.cms.gov/",
+   "suppression_note": "Care Compare measure file: Score/Denominator carry 'Not Available' with footnote codes where suppressed or not reported; preserved verbatim, never zero."
+  },
+  {
+   "role": "pdc_measure",
+   "title": "Complications and Deaths - Hospital",
+   "edition": "2026-11-20",
+   "data_year": null,
+   "table": "complications_deaths",
+   "dataset_uuid": "ynj2-r877",
+   "api_uuids": [],
+   "url": "https://data.cms.gov/provider-data/sites/default/files/resources/6af7c44d77436e5a1caac3ce39a83fe9_1795241115/Complications_and_Deaths-Hospital.csv",
+   "file": "Complications_and_Deaths-Hospital.csv",
+   "bytes": 22645481,
+   "sha256": "bef8b0df0727a0760529fd3a0c4d5b32e6f1fe2b1e7953e36b322a33762f35e0",
+   "last_modified": "Sat, 21 Nov 2026 06:05:23 GMT",
+   "retrieved_utc": "2026-12-26T17:26:01Z",
+   "catalog_modified": "2026-11-20",
+   "catalog_released": "2026-12-07",
+   "period": null,
+   "encoding": "utf-8",
+   "rows": 95740,
+   "cols": 18,
+   "header": [
+    "Facility ID",
+    "Facility Name",
+    "Address",
+    "City/Town",
+    "State",
+    "ZIP Code",
+    "County/Parish",
+    "Telephone Number",
+    "Measure ID",
+    "Measure Name",
+    "Compared to National",
+    "Denominator",
+    "Score",
+    "Lower Estimate",
+    "Higher Estimate",
+    "Footnote",
+    "Start Date",
+    "End Date"
+   ],
+   "grain": [
+    "Facility ID",
+    "Measure ID",
+    "Start Date",
+    "End Date"
+   ],
+   "grain_stats": [
+    {
+     "key": [
+      "Facility ID",
+      "Measure ID",
+      "Start Date",
+      "End Date"
+     ],
+     "n_keys": 95740,
+     "dup_keys": 0,
+     "max_mult": 1
+    },
+    {
+     "key": [
+      "Facility ID",
+      "Measure ID"
+     ],
+     "n_keys": 95740,
+     "dup_keys": 0,
+     "max_mult": 1
+    }
+   ],
+   "report_status": null,
+   "api_total_rows": null,
+   "api_rows_match": null,
+   "api_sample_row": null,
+   "dictionary": null,
+   "derived_date_cols": {
+    "start_date_parsed": "Start Date",
+    "end_date_parsed": "End Date"
+   },
+   "derived_unparseable": 0,
+   "landing_page": "https://data.cms.gov/provider-data/dataset/ynj2-r877",
+   "methodology_page": "https://qualitynet.cms.gov/",
+   "suppression_note": "Care Compare measure file: Score/Denominator carry 'Not Available' with footnote codes where suppressed or not reported; preserved verbatim, never zero."
+  },
+  {
+   "role": "pdc_snapshot",
+   "title": "Hospital General Information",
+   "edition": "2026-10-26",
+   "data_year": null,
+   "table": "hospital_general_snapshot",
+   "dataset_uuid": "xubh-q36u",
+   "api_uuids": [],
+   "url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+   "file": "Hospital_General_Information_2.csv",
+   "bytes": 1461350,
+   "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+   "last_modified": "Tue, 27 Oct 2026 00:10:57 GMT",
+   "retrieved_utc": "2026-12-26T17:26:01Z",
+   "catalog_modified": "2026-10-26",
+   "catalog_released": "2026-11-12",
+   "period": null,
+   "encoding": "utf-8",
+   "rows": 5435,
+   "cols": 38,
+   "header": [
+    "Facility ID",
+    "Facility Name",
+    "Address",
+    "City/Town",
+    "State",
+    "ZIP Code",
+    "County/Parish",
+    "Telephone Number",
+    "Hospital Type",
+    "Hospital Ownership",
+    "Emergency Services",
+    "Meets criteria for birthing friendly designation",
+    "Hospital overall rating",
+    "Hospital overall rating footnote",
+    "MORT Group Measure Count",
+    "Count of Facility MORT Measures",
+    "Count of MORT Measures Better",
+    "Count of MORT Measures No Different",
+    "Count of MORT Measures Worse",
+    "MORT Group Footnote",
+    "Safety Group Measure Count",
+    "Count of Facility Safety Measures",
+    "Count of Safety Measures Better",
+    "Count of Safety Measures No Different",
+    "Count of Safety Measures Worse",
+    "Safety Group Footnote",
+    "READM Group Measure Count",
+    "Count of Facility READM Measures",
+    "Count of READM Measures Better",
+    "Count of READM Measures No Different",
+    "Count of READM Measures Worse",
+    "READM Group Footnote",
+    "Pt Exp Group Measure Count",
+    "Count of Facility Pt Exp Measures",
+    "Pt Exp Group Footnote",
+    "TE Group Measure Count",
+    "Count of Facility TE Measures",
+    "TE Group Footnote"
+   ],
+   "grain": [
+    "Facility ID"
+   ],
+   "grain_stats": [
+    {
+     "key": [
+      "Facility ID"
+     ],
+     "n_keys": 5435,
+     "dup_keys": 0,
+     "max_mult": 1
+    }
+   ],
+   "report_status": null,
+   "api_total_rows": null,
+   "api_rows_match": null,
+   "api_sample_row": null,
+   "dictionary": null,
+   "derived_date_cols": null,
+   "derived_unparseable": null,
+   "landing_page": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+   "methodology_page": "https://qualitynet.cms.gov/",
+   "suppression_note": "Current Care Compare snapshot; 'Not Available' and footnote codes are preserved verbatim and are distinct from blanks and zeros."
   },
   {
    "role": "prov",

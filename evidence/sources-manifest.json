@@ -1,5 +1,5 @@
 {
- "catalog": "https://data.cms.gov/data.json via run-20261222-fable CMS coverage ledger; https://data.cms.gov/provider-data/data.json (via harness fetcher, 2026-12-23)",
+ "catalog": "https://data.cms.gov/data.json via run-20261222-fable CMS coverage ledger; https://data.cms.gov/provider-data/data.json (via harness fetcher, 2026-12-23); https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/{xubh-q36u,632h-zaca,ynj2-r877} (this client, HTTP 200, 2026-12-26)",
  "landing": [
   "https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report",
   "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider"
@@ -9,27 +9,8 @@
   "https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-methodology"
  ],
  "costreport_dictionary_pdf": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
- "frozen_utc": "2026-12-23T19:53:56Z",
- "access_gaps": [
-  {
-   "dataset_id": "xubh-q36u",
-   "table": "hospital_general_snapshot",
-   "status": "blocked-by-403",
-   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
-  },
-  {
-   "dataset_id": "632h-zaca",
-   "table": "unplanned_visits",
-   "status": "blocked-by-403",
-   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
-  },
-  {
-   "dataset_id": "ynj2-r877",
-   "table": "complications_deaths",
-   "status": "blocked-by-403",
-   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
-  }
- ],
+ "frozen_utc": "2026-12-26T17:26:01Z",
+ "access_gaps": [],
  "files": {
   "cost_report_2011": {
    "title": "Hospital Provider Cost Report : 2011-12-04",
@@ -184,6 +165,39 @@
    "retrieved_utc": "2026-12-23T19:52:11Z",
    "rows": 6109,
    "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "unplanned_visits": {
+   "title": "Unplanned Hospital Visits - Hospital",
+   "dataset_uuid": "632h-zaca",
+   "url": "https://data.cms.gov/provider-data/sites/default/files/resources/30edc1d0417a34b58affcc2495a02b0a_1792599927/Unplanned_Hospital_Visits-Hospital.csv",
+   "bytes": 18761989,
+   "sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7",
+   "last_modified": "Wed, 21 Oct 2026 16:43:21 GMT",
+   "retrieved_utc": "2026-12-26T17:26:01Z",
+   "rows": 67018,
+   "dictionary": null
+  },
+  "complications_deaths": {
+   "title": "Complications and Deaths - Hospital",
+   "dataset_uuid": "ynj2-r877",
+   "url": "https://data.cms.gov/provider-data/sites/default/files/resources/6af7c44d77436e5a1caac3ce39a83fe9_1795241115/Complications_and_Deaths-Hospital.csv",
+   "bytes": 22645481,
+   "sha256": "bef8b0df0727a0760529fd3a0c4d5b32e6f1fe2b1e7953e36b322a33762f35e0",
+   "last_modified": "Sat, 21 Nov 2026 06:05:23 GMT",
+   "retrieved_utc": "2026-12-26T17:26:01Z",
+   "rows": 95740,
+   "dictionary": null
+  },
+  "hospital_general_snapshot": {
+   "title": "Hospital General Information",
+   "dataset_uuid": "xubh-q36u",
+   "url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+   "bytes": 1461350,
+   "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+   "last_modified": "Tue, 27 Oct 2026 00:10:57 GMT",
+   "retrieved_utc": "2026-12-26T17:26:01Z",
+   "rows": 5435,
+   "dictionary": null
   },
   "inpatient_provider_2013": {
    "title": "Medicare Inpatient Hospitals - by Provider : 2013-12-02",

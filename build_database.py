@@ -58,7 +58,7 @@ from datapond_build.publish import detect_build_provenance
 REPO = Path(__file__).resolve().parent
 PLAN_PATH = REPO / "plan.json"
 DB_NAME = "cms-hospital-finance.duckdb"
-DEFAULT_DOWNLOADS = Path("/mnt/c/Users/ignna/datapond-host-scratch/run-20261223-fable/hospital/downloads")
+DEFAULT_DOWNLOADS = Path("/home/inason/datapond-scratch/run-20261226-fable/hospital/downloads")
 
 JOIN_HINTS = {
     "Provider CCN": "six-character CMS Certification Number (TEXT, leading zeros); joins inpatient_provider_*.Rndrng_Prvdr_CCN, cms-hospital-payments and Care Compare 'Facility ID'",
@@ -66,6 +66,8 @@ JOIN_HINTS = {
     "Facility ID": "six-character CMS Certification Number (TEXT, leading zeros); joins cost reports and provider totals on CCN",
     "rpt_rec_num": "HCRIS cost report record number; unique per edition; a hospital can have several per year",
     "Measure ID": "Care Compare measure code; one hospital x measure can carry multiple reporting windows - key on (Facility ID, Measure ID, Start Date, End Date)",
+    "start_date_parsed": "derived DATE copy of the verbatim 'Start Date' (MM/DD/YYYY) reporting-window column; measure-specific - never the edition date",
+    "end_date_parsed": "derived DATE copy of the verbatim 'End Date' (MM/DD/YYYY) reporting-window column; measure-specific - never the edition date",
     "source_edition": "edition label; joins sources.edition",
     "source_dataset_id": "data.cms.gov dataset UUID / provider-data dataset id; joins sources.dataset_uuid",
 }
@@ -83,14 +85,19 @@ FAMILY_DESC = {
              "Medicare payments, day counts, demographics and from 2017 chronic-condition percentages). "
              "Independent provider-level control grain for the by-provider-and-service product. CMS small-cell "
              "suppression: blank '' is suppressed or not applicable, never zero."),
-    "pdc_snapshot": ("Care Compare Hospital General Information, dated SNAPSHOT (retrieved {year}): current "
-                     "facility identity - name, address, county, hospital type, ownership, emergency services, "
-                     "overall star rating with footnotes. Kept separate from history tables because historical "
-                     "ownership/CCN changes cannot be resolved from a current snapshot."),
-    "pdc_measure": ("Care Compare measure history file ({year} release), exact VARCHAR copy. One row per Facility "
-                    "ID x Measure ID x reporting window (Start/End Date): compared-to-national status, denominator, "
-                    "score, interval estimates and footnotes, all verbatim ('Not Available' and footnote codes are "
-                    "distinct from blanks and zeros). Multiple reporting windows per measure are preserved."),
+    "pdc_snapshot": ("Care Compare Hospital General Information, dated SNAPSHOT (edition as published {year}, "
+                     "retrieved {retrieved}): current facility identity - name, address, county, hospital type, "
+                     "ownership, emergency services, overall star rating with footnotes. Kept separate from "
+                     "history tables because historical ownership/CCN changes cannot be resolved from a current "
+                     "snapshot."),
+    "pdc_measure": ("Care Compare measure file (edition as published {year}, retrieved {retrieved}), exact VARCHAR "
+                    "copy. One row per Facility ID x Measure ID x reporting window (Start/End Date): "
+                    "compared-to-national status, denominator, score, interval estimates and footnotes, all "
+                    "verbatim ('Not Available' and footnote codes are distinct from blanks and zeros). Multiple "
+                    "reporting windows per measure are preserved. Each measure carries its OWN reporting window - "
+                    "the edition label is a publication date, not the period measured. Derived convenience columns "
+                    "start_date_parsed/end_date_parsed (DATE) are parsed from the verbatim 'Start Date'/'End Date' "
+                    "columns (MM/DD/YYYY), which are kept unchanged."),
 }
 
 TABLE_DESCRIPTIONS_STATIC = {
@@ -272,6 +279,23 @@ def ingest_file(con, item: dict, downloads: Path, log) -> dict:
     if item.get("api_total_rows") is not None and not item.get("api_rows_match"):
         raise SystemExit(f"{table}: frozen api_total_rows {item['api_total_rows']} != CSV rows {item['rows']}")
 
+    # gate 7 (derived columns): parsed DATE copies of reporting-window columns.
+    # The verbatim source columns stay untouched; the frozen plan records how
+    # many rows may fail to parse (0 for the pinned Care Compare editions).
+    derived = item.get("derived_date_cols") or {}
+    for new_col, src_col in derived.items():
+        if new_col in header:
+            raise SystemExit(f"{table}: derived column {new_col} collides with a source column")
+        con.execute(f"ALTER TABLE {quote(table)} ADD COLUMN {quote(new_col)} DATE")
+        con.execute(f"UPDATE {quote(table)} SET {quote(new_col)} = "
+                    f"CAST(try_strptime({quote(src_col)}, '%m/%d/%Y') AS DATE)")
+    if derived:
+        preds = " OR ".join(f"{quote(c)} IS NULL" for c in derived)
+        bad = con.execute(f"SELECT count(*) FROM {quote(table)} WHERE {preds}").fetchone()[0]
+        if bad != item.get("derived_unparseable", 0):
+            raise SystemExit(f"{table}: {bad} rows with unparseable reporting-window dates "
+                             f"(frozen plan allows {item.get('derived_unparseable', 0)})")
+
     # view-safety: normalized names must not collide
     norms = [normalize(c) for c in header]
     if len(set(norms)) != len(norms):
@@ -405,7 +429,8 @@ def main() -> None:
     descriptions = dict(TABLE_DESCRIPTIONS_STATIC)
     for f in plan["files"]:
         year = f["data_year"] or f["edition"]
-        descriptions[f["table"]] = FAMILY_DESC[f["role"]].format(year=year)
+        descriptions[f["table"]] = FAMILY_DESC[f["role"]].format(
+            year=year, retrieved=(f.get("retrieved_utc") or "")[:10])
     ensure_metadata(con, descriptions=descriptions,
                     source_url=plan["landing_cost"],
                     license="United States government work (public domain)",
@@ -423,7 +448,9 @@ def main() -> None:
                       intro=[
                           "Sources: [Hospital Provider Cost Report](" + plan["landing_cost"] + ") (FY2011-FY2024), "
                           "[Medicare Inpatient Hospitals - by Provider](" + plan["landing_prov"] + ") (CY2013-CY2024)" +
-                          (", Care Compare provider-data files" if "pdc_measure" in roles_present else "") + ".",
+                          (", Care Compare provider-data files (Hospital General Information xubh-q36u, "
+                           "Unplanned Hospital Visits 632h-zaca, Complications and Deaths ynj2-r877)"
+                           if "pdc_measure" in roles_present else "") + ".",
                           "Methodology: " + plan["methodology_cost"] + " ; every cost-report column's HCRIS "
                           "worksheet/line/column derivation is in the `methodology_fields` table (parsed from the "
                           "pinned CMS data dictionary PDF).",
@@ -437,7 +464,18 @@ def main() -> None:
                           "data_year/source_table; values are never changed. In the `inpatient_provider` view, "
                           "chronic-condition columns are NULL for 2013-2016 because those editions do not carry them "
                           "(schema change in 2017), not because values were suppressed." + gap_note,
-                      ])
+                      ] + ([
+                          "Edition labels are publication dates, not reporting periods. Cost-report edition "
+                          "FY labels group reports by the federal fiscal year of the filing, but each report "
+                          "carries its own fiscal period: the FY2024 file contains reports whose fiscal years "
+                          "end in calendar 2025 (latest 2025-10-31). Care Compare editions are dated catalog "
+                          "publications and every measure row carries its OWN reporting window in "
+                          "'Start Date'/'End Date' (verbatim) and start_date_parsed/end_date_parsed (derived "
+                          "DATE copies, the only derived columns in this database): for example the hybrid "
+                          "hospital-wide readmission measure (Hybrid_HWR) in this edition covers "
+                          "2024-07-01..2025-06-30. Align periods explicitly when joining quality measures to "
+                          "cost reports.",
+                      ] if "pdc_measure" in roles_present else []))
 
     # final checks (frozen controls re-asserted on the loaded tables)
     ck = Checker("cms-hospital-finance build gates")

@@ -1,8 +1,40 @@
 # cms-hospital-finance data dictionary
 
-Sources: [Hospital Provider Cost Report](https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report) (FY2011-FY2024), [Medicare Inpatient Hospitals - by Provider](https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider) (CY2013-CY2024).
+Sources: [Hospital Provider Cost Report](https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report) (FY2011-FY2024), [Medicare Inpatient Hospitals - by Provider](https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider) (CY2013-CY2024), Care Compare provider-data files (Hospital General Information xubh-q36u, Unplanned Hospital Visits 632h-zaca, Complications and Deaths ynj2-r877).
 Methodology: https://data.cms.gov/resources/hospital-provider-cost-report-methodology ; every cost-report column's HCRIS worksheet/line/column derivation is in the `methodology_fields` table (parsed from the pinned CMS data dictionary PDF).
-All source columns are exact VARCHAR copies (CCNs keep leading zeros; blanks '' are empty worksheet cells / CMS suppression, never zero; negative filed values preserved). Cost reports are keyed by rpt_rec_num: a hospital can file several reports per year (short years, replacements) and all are preserved - never collapse them by picking a row. The per-row key is (rpt_rec_num) and the analytic identity is (rpt_rec_num, "Provider CCN", "Fiscal Year Begin Date", "Fiscal Year End Date", source_edition); report status is edition-level (Final). The family views normalize column NAMES only and add data_year/source_table; values are never changed. In the `inpatient_provider` view, chronic-condition columns are NULL for 2013-2016 because those editions do not carry them (schema change in 2017), not because values were suppressed. NOT INCLUDED in this release (access gap, labeled, not silent): hospital_general_snapshot (xubh-q36u, blocked-by-403); unplanned_visits (632h-zaca, blocked-by-403); complications_deaths (ynj2-r877, blocked-by-403). data.cms.gov/provider-data refused this build client's plain GETs (HTTP 403) on 2026-12-23 while serving the same URLs to another plain client the same day.
+All source columns are exact VARCHAR copies (CCNs keep leading zeros; blanks '' are empty worksheet cells / CMS suppression, never zero; negative filed values preserved). Cost reports are keyed by rpt_rec_num: a hospital can file several reports per year (short years, replacements) and all are preserved - never collapse them by picking a row. The per-row key is (rpt_rec_num) and the analytic identity is (rpt_rec_num, "Provider CCN", "Fiscal Year Begin Date", "Fiscal Year End Date", source_edition); report status is edition-level (Final). The family views normalize column NAMES only and add data_year/source_table; values are never changed. In the `inpatient_provider` view, chronic-condition columns are NULL for 2013-2016 because those editions do not carry them (schema change in 2017), not because values were suppressed.
+Edition labels are publication dates, not reporting periods. Cost-report edition FY labels group reports by the federal fiscal year of the filing, but each report carries its own fiscal period: the FY2024 file contains reports whose fiscal years end in calendar 2025 (latest 2025-10-31). Care Compare editions are dated catalog publications and every measure row carries its OWN reporting window in 'Start Date'/'End Date' (verbatim) and start_date_parsed/end_date_parsed (derived DATE copies, the only derived columns in this database): for example the hybrid hospital-wide readmission measure (Hybrid_HWR) in this edition covers 2024-07-01..2025-06-30. Align periods explicitly when joining quality measures to cost reports.
+
+## complications_deaths
+
+Care Compare measure file (edition as published 2026-11-20, retrieved 2026-12-26), exact VARCHAR copy. One row per Facility ID x Measure ID x reporting window (Start/End Date): compared-to-national status, denominator, score, interval estimates and footnotes, all verbatim ('Not Available' and footnote codes are distinct from blanks and zeros). Multiple reporting windows per measure are preserved. Each measure carries its OWN reporting window - the edition label is a publication date, not the period measured. Derived convenience columns start_date_parsed/end_date_parsed (DATE) are parsed from the verbatim 'Start Date'/'End Date' columns (MM/DD/YYYY), which are kept unchanged.
+
+Rows: 95,740
+
+| Column | Type | Nulls | Example | Join |
+|--------|------|-------|---------|------|
+| Facility ID | VARCHAR | 0.0% | 010001 | six-character CMS Certification Number (TEXT, leading zeros); joins cost reports and provider totals on CCN |
+| Facility Name | VARCHAR | 0.0% | 60th Medical Group (Travis AFB) |  |
+| Address | VARCHAR | 0.0% | #3 EAST BENJAMIN DRIVE |  |
+| City/Town | VARCHAR | 0.0% | ABBEVILLE |  |
+| State | VARCHAR | 0.0% | AK |  |
+| ZIP Code | VARCHAR | 0.0% | 00603 |  |
+| County/Parish | VARCHAR | 0.0% | ABBEVILLE |  |
+| Telephone Number | VARCHAR | 0.0% | (201) 392-3200 |  |
+| Measure ID | VARCHAR | 0.0% | COMP_HIP_KNEE | Care Compare measure code; one hospital x measure can carry multiple reporting windows - key on (Facility ID, Measure ID, Start Date, End Date) |
+| Measure Name | VARCHAR | 0.0% | Abdominopelvic accidental puncture or laceration rate |  |
+| Compared to National | VARCHAR | 0.0% | Better Than the National Rate |  |
+| Denominator | VARCHAR | 0.0% | 100 |  |
+| Score | VARCHAR | 0.0% | 0.04 |  |
+| Lower Estimate | VARCHAR | 0.0% | 0 |  |
+| Higher Estimate | VARCHAR | 0.0% | 0.2 |  |
+| Footnote | VARCHAR | 0.0% |  |  |
+| Start Date | VARCHAR | 0.0% | 04/01/2023 |  |
+| End Date | VARCHAR | 0.0% | 03/31/2025 |  |
+| source_edition | VARCHAR | 0.0% | 2026-11-20 | edition label; joins sources.edition |
+| source_dataset_id | VARCHAR | 0.0% | ynj2-r877 | data.cms.gov dataset UUID / provider-data dataset id; joins sources.dataset_uuid |
+| start_date_parsed | DATE | 0.0% | 2022-07-01 | derived DATE copy of the verbatim 'Start Date' (MM/DD/YYYY) reporting-window column; measure-specific - never the edition date |
+| end_date_parsed | DATE | 0.0% | 2025-03-31 | derived DATE copy of the verbatim 'End Date' (MM/DD/YYYY) reporting-window column; measure-specific - never the edition date |
 
 ## cost_report_2011
 
@@ -1796,6 +1828,55 @@ Rows: 6,109
 | source_edition | VARCHAR | 0.0% | 2024-01-02 | edition label; joins sources.edition |
 | source_dataset_id | VARCHAR | 0.0% | 44060663-47d8-4ced-a115-b53b4c270acb | data.cms.gov dataset UUID / provider-data dataset id; joins sources.dataset_uuid |
 
+## hospital_general_snapshot
+
+Care Compare Hospital General Information, dated SNAPSHOT (edition as published 2026-10-26, retrieved 2026-12-26): current facility identity - name, address, county, hospital type, ownership, emergency services, overall star rating with footnotes. Kept separate from history tables because historical ownership/CCN changes cannot be resolved from a current snapshot.
+
+Rows: 5,435
+
+| Column | Type | Nulls | Example | Join |
+|--------|------|-------|---------|------|
+| Facility ID | VARCHAR | 0.0% | 010001 | six-character CMS Certification Number (TEXT, leading zeros); joins cost reports and provider totals on CCN |
+| Facility Name | VARCHAR | 0.0% | 60th Medical Group (Travis AFB) |  |
+| Address | VARCHAR | 0.0% | #3 EAST BENJAMIN DRIVE |  |
+| City/Town | VARCHAR | 0.0% | ABBEVILLE |  |
+| State | VARCHAR | 0.0% | AK |  |
+| ZIP Code | VARCHAR | 0.0% | 00603 |  |
+| County/Parish | VARCHAR | 0.0% | ABBEVILLE |  |
+| Telephone Number | VARCHAR | 0.0% | (201) 369-5252 |  |
+| Hospital Type | VARCHAR | 0.0% | Acute Care - Department of Defense |  |
+| Hospital Ownership | VARCHAR | 0.0% | Department of Defense |  |
+| Emergency Services | VARCHAR | 0.0% | No |  |
+| Meets criteria for birthing friendly designation | VARCHAR | 0.0% |  |  |
+| Hospital overall rating | VARCHAR | 0.0% | 1 |  |
+| Hospital overall rating footnote | VARCHAR | 0.0% |  |  |
+| MORT Group Measure Count | VARCHAR | 0.0% | 8 |  |
+| Count of Facility MORT Measures | VARCHAR | 0.0% | 1 |  |
+| Count of MORT Measures Better | VARCHAR | 0.0% | 0 |  |
+| Count of MORT Measures No Different | VARCHAR | 0.0% | 0 |  |
+| Count of MORT Measures Worse | VARCHAR | 0.0% | 0 |  |
+| MORT Group Footnote | VARCHAR | 0.0% |  |  |
+| Safety Group Measure Count | VARCHAR | 0.0% | 8 |  |
+| Count of Facility Safety Measures | VARCHAR | 0.0% | 1 |  |
+| Count of Safety Measures Better | VARCHAR | 0.0% | 0 |  |
+| Count of Safety Measures No Different | VARCHAR | 0.0% | 0 |  |
+| Count of Safety Measures Worse | VARCHAR | 0.0% | 0 |  |
+| Safety Group Footnote | VARCHAR | 0.0% |  |  |
+| READM Group Measure Count | VARCHAR | 0.0% | 11 |  |
+| Count of Facility READM Measures | VARCHAR | 0.0% | 1 |  |
+| Count of READM Measures Better | VARCHAR | 0.0% | 0 |  |
+| Count of READM Measures No Different | VARCHAR | 0.0% | 0 |  |
+| Count of READM Measures Worse | VARCHAR | 0.0% | 0 |  |
+| READM Group Footnote | VARCHAR | 0.0% |  |  |
+| Pt Exp Group Measure Count | VARCHAR | 0.0% | 15 |  |
+| Count of Facility Pt Exp Measures | VARCHAR | 0.0% | 10 |  |
+| Pt Exp Group Footnote | VARCHAR | 0.0% |  |  |
+| TE Group Measure Count | VARCHAR | 0.0% | 10 |  |
+| Count of Facility TE Measures | VARCHAR | 0.0% | 1 |  |
+| TE Group Footnote | VARCHAR | 0.0% |  |  |
+| source_edition | VARCHAR | 0.0% | 2026-10-26 | edition label; joins sources.edition |
+| source_dataset_id | VARCHAR | 0.0% | xubh-q36u | data.cms.gov dataset UUID / provider-data dataset id; joins sources.dataset_uuid |
+
 ## inpatient_provider_2013
 
 Medicare Inpatient Hospitals - by Provider PUF, CY2013 edition, exact VARCHAR copy. One row per hospital CCN: Medicare fee-for-service inpatient totals (discharges, covered charges, total and Medicare payments, day counts, demographics and from 2017 chronic-condition percentages). Independent provider-level control grain for the by-provider-and-service product. CMS small-cell suppression: blank '' is suppressed or not applicable, never zero.
@@ -2531,33 +2612,66 @@ Rows: 117
 
 One row per pinned official CMS source file: catalog identity, download URL, SHA-256, bytes, HTTP Last-Modified, retrieval instant, catalog modified date, temporal coverage, row/column counts, declared grain, report status, data-dictionary and methodology links, API row-count corroboration and suppression note.
 
-Rows: 26
+Rows: 29
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| table_name | VARCHAR | 0.0% | cost_report_2011 |  |
+| table_name | VARCHAR | 0.0% | complications_deaths |  |
 | role | VARCHAR | 0.0% | cost |  |
-| title | VARCHAR | 0.0% | Hospital Provider Cost Report : 2011-12-04 |  |
+| title | VARCHAR | 0.0% | Complications and Deaths - Hospital |  |
 | edition | VARCHAR | 0.0% | 2011-12-04 |  |
-| data_year | VARCHAR | 0.0% | 2011 |  |
+| data_year | VARCHAR | 10.3% | 2011 |  |
 | dataset_uuid | VARCHAR | 0.0% | 03e9562b-7424-430b-87d8-1901959b84d0 |  |
-| url | VARCHAR | 0.0% | https://data.cms.gov/sites/default/files/2024-05/16a75a1e-060b-42dd-b647-a753... |  |
-| source_file | VARCHAR | 0.0% | CostReport_2011_Final.csv |  |
-| bytes | BIGINT | 0.0% | 1783618 |  |
+| url | VARCHAR | 0.0% | https://data.cms.gov/provider-data/sites/default/files/resources/30edc1d0417a... |  |
+| source_file | VARCHAR | 0.0% | Complications_and_Deaths-Hospital.csv |  |
+| bytes | BIGINT | 0.0% | 1461350 |  |
 | sha256 | VARCHAR | 0.0% | 0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878 |  |
 | last_modified | VARCHAR | 0.0% | Fri, 02 Oct 2026 13:22:05 GMT |  |
 | retrieved_utc | VARCHAR | 0.0% | 2026-12-23T19:52:11Z |  |
 | catalog_modified | VARCHAR | 0.0% | 2024-06-04 |  |
-| temporal_start | VARCHAR | 0.0% | 2011-01-01 |  |
-| temporal_end | VARCHAR | 0.0% | 2011-12-31 |  |
+| temporal_start | VARCHAR | 10.3% | 2011-01-01 |  |
+| temporal_end | VARCHAR | 10.3% | 2011-12-31 |  |
 | encoding | VARCHAR | 0.0% | latin-1 |  |
 | rows | BIGINT | 0.0% | 3044 |  |
 | cols | INTEGER | 0.0% | 117 |  |
-| grain | VARCHAR | 0.0% | Rndrng_Prvdr_CCN |  |
-| report_status | VARCHAR | 46.2% | Final (edition-level: the published extract is the *_Final.csv annual file; t... |  |
-| api_total_rows | BIGINT | 0.0% | 3044 |  |
-| api_rows_match | BOOLEAN | 0.0% | true |  |
-| dictionary_url | VARCHAR | 0.0% | https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-... |  |
+| grain | VARCHAR | 0.0% | Facility ID |  |
+| report_status | VARCHAR | 51.7% | Final (edition-level: the published extract is the *_Final.csv annual file; t... |  |
+| api_total_rows | BIGINT | 10.3% | 3044 |  |
+| api_rows_match | BOOLEAN | 10.3% | true |  |
+| dictionary_url | VARCHAR | 10.3% | https://data.cms.gov/resources/medicare-inpatient-hospitals-by-provider-data-... |  |
 | methodology_page | VARCHAR | 0.0% | https://data.cms.gov/resources/hospital-provider-cost-report-methodology |  |
 | landing_page | VARCHAR | 0.0% | https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-... |  |
 | suppression_note | VARCHAR | 0.0% | CMS PUF small-cell suppression: beneficiary-count-derived cells are blanked/o... |  |
+
+## unplanned_visits
+
+Care Compare measure file (edition as published 2026-10-20, retrieved 2026-12-26), exact VARCHAR copy. One row per Facility ID x Measure ID x reporting window (Start/End Date): compared-to-national status, denominator, score, interval estimates and footnotes, all verbatim ('Not Available' and footnote codes are distinct from blanks and zeros). Multiple reporting windows per measure are preserved. Each measure carries its OWN reporting window - the edition label is a publication date, not the period measured. Derived convenience columns start_date_parsed/end_date_parsed (DATE) are parsed from the verbatim 'Start Date'/'End Date' columns (MM/DD/YYYY), which are kept unchanged.
+
+Rows: 67,018
+
+| Column | Type | Nulls | Example | Join |
+|--------|------|-------|---------|------|
+| Facility ID | VARCHAR | 0.0% | 010001 | six-character CMS Certification Number (TEXT, leading zeros); joins cost reports and provider totals on CCN |
+| Facility Name | VARCHAR | 0.0% | 60th Medical Group (Travis AFB) |  |
+| Address | VARCHAR | 0.0% | #3 EAST BENJAMIN DRIVE |  |
+| City/Town | VARCHAR | 0.0% | ABBEVILLE |  |
+| State | VARCHAR | 0.0% | AK |  |
+| ZIP Code | VARCHAR | 0.0% | 00603 |  |
+| County/Parish | VARCHAR | 0.0% | ABBEVILLE |  |
+| Telephone Number | VARCHAR | 0.0% | (201) 392-3200 |  |
+| Measure ID | VARCHAR | 0.0% | EDAC_30_AMI | Care Compare measure code; one hospital x measure can carry multiple reporting windows - key on (Facility ID, Measure ID, Start Date, End Date) |
+| Measure Name | VARCHAR | 0.0% | Acute Myocardial Infarction (AMI) 30-Day Readmission Rate |  |
+| Compared to National | VARCHAR | 0.0% | Better Than the National Rate |  |
+| Denominator | VARCHAR | 0.0% | 100 |  |
+| Score | VARCHAR | 0.0% | -0.1 |  |
+| Lower Estimate | VARCHAR | 0.0% | 0.5 |  |
+| Higher Estimate | VARCHAR | 0.0% | 0.7 |  |
+| Number of Patients | VARCHAR | 0.0% | 100 |  |
+| Number of Patients Returned | VARCHAR | 0.0% | 1 |  |
+| Footnote | VARCHAR | 0.0% |  |  |
+| Start Date | VARCHAR | 0.0% | 01/01/2022 |  |
+| End Date | VARCHAR | 0.0% | 06/30/2025 |  |
+| source_edition | VARCHAR | 0.0% | 2026-10-20 | edition label; joins sources.edition |
+| source_dataset_id | VARCHAR | 0.0% | 632h-zaca | data.cms.gov dataset UUID / provider-data dataset id; joins sources.dataset_uuid |
+| start_date_parsed | DATE | 0.0% | 2022-01-01 | derived DATE copy of the verbatim 'Start Date' (MM/DD/YYYY) reporting-window column; measure-specific - never the edition date |
+| end_date_parsed | DATE | 0.0% | 2024-12-31 | derived DATE copy of the verbatim 'End Date' (MM/DD/YYYY) reporting-window column; measure-specific - never the edition date |

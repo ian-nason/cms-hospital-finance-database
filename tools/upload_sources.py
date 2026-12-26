@@ -37,7 +37,7 @@ def main() -> None:
 
     api = HfApi()
     files = sorted((REPO_DIR / "sources").glob("*.csv.gz")) + [REPO_DIR / "plan.json"]
-    assert len(files) == 27, len(files)
+    assert len(files) == 30, len(files)  # 29 gzips + plan.json (run-20261226)
     local = {("sources/" + f.name if f.suffix == ".gz" else f.name): f for f in files}
     ops = [CommitOperationAdd(path_in_repo=rp, path_or_fileobj=str(p)) for rp, p in local.items()]
     info = api.create_commit(repo_id=REPO_ID, repo_type="dataset", operations=ops,

@@ -1,8 +1,8 @@
 {
- "plan_frozen_utc": "2026-12-23T19:53:56Z",
+ "plan_frozen_utc": "2026-12-26T17:26:01Z",
  "db": "cms-hospital-finance.duckdb",
- "db_bytes": 76296192,
- "db_sha256": "bf70f4fb2b73018ae8bc02ead38763088db551a3bc146ada8b09386ca49d88fc",
+ "db_bytes": 82587648,
+ "db_sha256": "9e716e3d7d75e0798d12b766f1d2469578abcedcd15a7f349f380f23cecf4c83",
  "tables": [
   {
    "table": "cost_report_2011",
@@ -12,7 +12,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:43Z"
+   "checked_utc": "2026-12-26T17:33:39Z"
   },
   {
    "table": "cost_report_2012",
@@ -22,7 +22,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:44Z"
+   "checked_utc": "2026-12-26T17:33:40Z"
   },
   {
    "table": "cost_report_2013",
@@ -32,7 +32,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:45Z"
+   "checked_utc": "2026-12-26T17:33:41Z"
   },
   {
    "table": "cost_report_2014",
@@ -42,7 +42,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:46Z"
+   "checked_utc": "2026-12-26T17:33:41Z"
   },
   {
    "table": "cost_report_2015",
@@ -52,7 +52,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:47Z"
+   "checked_utc": "2026-12-26T17:33:42Z"
   },
   {
    "table": "cost_report_2016",
@@ -62,7 +62,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:49Z"
+   "checked_utc": "2026-12-26T17:33:43Z"
   },
   {
    "table": "cost_report_2017",
@@ -72,7 +72,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:50Z"
+   "checked_utc": "2026-12-26T17:33:43Z"
   },
   {
    "table": "cost_report_2018",
@@ -82,7 +82,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:51Z"
+   "checked_utc": "2026-12-26T17:33:44Z"
   },
   {
    "table": "cost_report_2019",
@@ -92,7 +92,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:52Z"
+   "checked_utc": "2026-12-26T17:33:45Z"
   },
   {
    "table": "cost_report_2020",
@@ -102,7 +102,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:53Z"
+   "checked_utc": "2026-12-26T17:33:45Z"
   },
   {
    "table": "cost_report_2021",
@@ -112,7 +112,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:54Z"
+   "checked_utc": "2026-12-26T17:33:46Z"
   },
   {
    "table": "cost_report_2022",
@@ -122,7 +122,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:56Z"
+   "checked_utc": "2026-12-26T17:33:47Z"
   },
   {
    "table": "cost_report_2023",
@@ -132,7 +132,7 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:57Z"
+   "checked_utc": "2026-12-26T17:33:47Z"
   },
   {
    "table": "cost_report_2024",
@@ -142,7 +142,43 @@
    "grain": [
     "rpt_rec_num"
    ],
-   "checked_utc": "2026-12-23T23:12:57Z"
+   "checked_utc": "2026-12-26T17:33:48Z"
+  },
+  {
+   "table": "unplanned_visits",
+   "rows": 67018,
+   "sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7",
+   "bytes": 18761989,
+   "grain": [
+    "Facility ID",
+    "Measure ID",
+    "Start Date",
+    "End Date"
+   ],
+   "checked_utc": "2026-12-26T17:33:49Z"
+  },
+  {
+   "table": "complications_deaths",
+   "rows": 95740,
+   "sha256": "bef8b0df0727a0760529fd3a0c4d5b32e6f1fe2b1e7953e36b322a33762f35e0",
+   "bytes": 22645481,
+   "grain": [
+    "Facility ID",
+    "Measure ID",
+    "Start Date",
+    "End Date"
+   ],
+   "checked_utc": "2026-12-26T17:33:50Z"
+  },
+  {
+   "table": "hospital_general_snapshot",
+   "rows": 5435,
+   "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+   "bytes": 1461350,
+   "grain": [
+    "Facility ID"
+   ],
+   "checked_utc": "2026-12-26T17:33:50Z"
   },
   {
    "table": "inpatient_provider_2013",
@@ -152,7 +188,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:12:58Z"
+   "checked_utc": "2026-12-26T17:33:50Z"
   },
   {
    "table": "inpatient_provider_2014",
@@ -162,7 +198,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:12:58Z"
+   "checked_utc": "2026-12-26T17:33:50Z"
   },
   {
    "table": "inpatient_provider_2015",
@@ -172,7 +208,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:12:58Z"
+   "checked_utc": "2026-12-26T17:33:51Z"
   },
   {
    "table": "inpatient_provider_2016",
@@ -182,7 +218,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:12:59Z"
+   "checked_utc": "2026-12-26T17:33:51Z"
   },
   {
    "table": "inpatient_provider_2017",
@@ -192,7 +228,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:12:59Z"
+   "checked_utc": "2026-12-26T17:33:51Z"
   },
   {
    "table": "inpatient_provider_2018",
@@ -202,7 +238,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:13:00Z"
+   "checked_utc": "2026-12-26T17:33:51Z"
   },
   {
    "table": "inpatient_provider_2019",
@@ -212,7 +248,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:13:01Z"
+   "checked_utc": "2026-12-26T17:33:52Z"
   },
   {
    "table": "inpatient_provider_2020",
@@ -222,7 +258,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:13:01Z"
+   "checked_utc": "2026-12-26T17:33:52Z"
   },
   {
    "table": "inpatient_provider_2021",
@@ -232,7 +268,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:13:02Z"
+   "checked_utc": "2026-12-26T17:33:52Z"
   },
   {
    "table": "inpatient_provider_2022",
@@ -242,7 +278,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:13:02Z"
+   "checked_utc": "2026-12-26T17:33:52Z"
   },
   {
    "table": "inpatient_provider_2023",
@@ -252,7 +288,7 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:13:03Z"
+   "checked_utc": "2026-12-26T17:33:52Z"
   },
   {
    "table": "inpatient_provider_2024",
@@ -262,33 +298,15 @@
    "grain": [
     "Rndrng_Prvdr_CCN"
    ],
-   "checked_utc": "2026-12-23T23:13:03Z"
+   "checked_utc": "2026-12-26T17:33:53Z"
   }
  ],
  "views": [
   "cost_reports",
-  "inpatient_provider"
+  "inpatient_provider",
+  "quality_measures"
  ],
- "access_gaps": [
-  {
-   "dataset_id": "xubh-q36u",
-   "table": "hospital_general_snapshot",
-   "status": "blocked-by-403",
-   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
-  },
-  {
-   "dataset_id": "632h-zaca",
-   "table": "unplanned_visits",
-   "status": "blocked-by-403",
-   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
-  },
-  {
-   "dataset_id": "ynj2-r877",
-   "table": "complications_deaths",
-   "status": "blocked-by-403",
-   "detail": "data.cms.gov/provider-data refused this client's plain ordinary GET (HTTP 403, Akamai) on 2026-12-23 for the pinned resource URL, the data.json index and the metastore API; the same URLs served HTTP 200 to a different plain client the same day, so the files remain public and current. One plain GET + one retry + one cooldown retry performed."
-  }
- ],
+ "access_gaps": [],
  "gzip_sources": [
   {
    "member": "CostReport_2011_Final.csv",
@@ -389,6 +407,27 @@
    "member_sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782"
   },
   {
+   "member": "Unplanned_Hospital_Visits-Hospital.csv",
+   "gz": "unplanned_visits.csv.gz",
+   "gz_bytes": 865938,
+   "gz_sha256": "5d01b04b7bc0f049cdfc5ce1749a4e04ecef9b88ba54dea8817023a0744d19b5",
+   "member_sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7"
+  },
+  {
+   "member": "Complications_and_Deaths-Hospital.csv",
+   "gz": "complications_deaths.csv.gz",
+   "gz_bytes": 1150492,
+   "gz_sha256": "86f3af8c1ff40c673aef6afc2a9c1d28b09017e3c081fe7700ef3d81fde1862d",
+   "member_sha256": "bef8b0df0727a0760529fd3a0c4d5b32e6f1fe2b1e7953e36b322a33762f35e0"
+  },
+  {
+   "member": "Hospital_General_Information_2.csv",
+   "gz": "hospital_general_snapshot.csv.gz",
+   "gz_bytes": 256133,
+   "gz_sha256": "3c2b413eab124f9a371502ecf01104c04ca28d521530e9a6d3791c3ca5079f79",
+   "member_sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559"
+  },
+  {
    "member": "MUP_INP_RY24_P04_V10_DY13_Prv.CSV",
    "gz": "inpatient_provider_2013.csv.gz",
    "gz_bytes": 316462,
@@ -474,10 +513,10 @@
   }
  ],
  "build": {
-  "git_commit": null,
+  "git_commit": "a1700909fcd74306b45ac655c16e30a073141b81",
   "command": "python build_database.py",
   "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
-  "built_at": "2026-12-23T23:13:14Z"
+  "built_at": "2026-12-26T17:34:07Z"
  },
  "duckdb": "1.5.6"
 }

@@ -178,3 +178,75 @@ def test_family_view_sql_normalizes_names_only():
     assert "source_table" in sql
     sql2 = bd.family_view_sql(PLAN, "prov", "inpatient_provider")
     assert '"rndrng_prvdr_ccn"' in sql2.lower()
+
+
+# ---- Care Compare (run-20261226): plan entries, derived dates, quality view
+
+def test_plan_care_compare_entries():
+    by_table = {f["table"]: f for f in PLAN["files"]}
+    assert len(PLAN["files"]) == 29
+    assert PLAN.get("access_gaps") == []
+    snap = by_table["hospital_general_snapshot"]
+    assert snap["role"] == "pdc_snapshot" and snap["grain"] == ["Facility ID"]
+    assert snap["rows"] == 5435
+    for t, rows in (("unplanned_visits", 67018), ("complications_deaths", 95740)):
+        f = by_table[t]
+        assert f["role"] == "pdc_measure" and f["rows"] == rows
+        assert f["grain"] == ["Facility ID", "Measure ID", "Start Date", "End Date"]
+        # this edition is empirically unique on the coarser key too
+        two = next(g for g in f["grain_stats"] if g["key"] == ["Facility ID", "Measure ID"])
+        assert two["dup_keys"] == 0
+        assert f["derived_date_cols"] == {"start_date_parsed": "Start Date",
+                                          "end_date_parsed": "End Date"}
+        assert f["derived_unparseable"] == 0
+        assert f["sha256"] and f["bytes"] > 0
+
+
+def test_fixture_derived_dates_added_and_verbatim_kept(tmp_path):
+    header = ("Facility ID", "Measure ID", "Start Date", "End Date", "Score")
+    rows = [["010001", "M1", "07/01/2024", "06/30/2025", "15.1"],
+            ["010002", "M1", "07/01/2024", "06/30/2025", "Not Available"]]
+    item, downloads = _plan_item(tmp_path, rows, header=header,
+                                 grain=("Facility ID", "Measure ID"))
+    item["derived_date_cols"] = {"start_date_parsed": "Start Date",
+                                 "end_date_parsed": "End Date"}
+    item["derived_unparseable"] = 0
+    con = duckdb.connect()
+    bd.ingest_file(con, item, downloads, lambda m: None)
+    got = con.execute('SELECT "Start Date", start_date_parsed, end_date_parsed '
+                      'FROM "cost_report_9999" ORDER BY "Facility ID"').fetchall()
+    import datetime
+    assert got[0] == ("07/01/2024", datetime.date(2024, 7, 1), datetime.date(2025, 6, 30))
+
+
+def test_fixture_unparseable_derived_dates_rejected(tmp_path):
+    header = ("Facility ID", "Measure ID", "Start Date", "End Date")
+    rows = [["010001", "M1", "07/01/2024", "junk"]]
+    item, downloads = _plan_item(tmp_path, rows, header=header,
+                                 grain=("Facility ID", "Measure ID"))
+    item["derived_date_cols"] = {"start_date_parsed": "Start Date",
+                                 "end_date_parsed": "End Date"}
+    item["derived_unparseable"] = 0
+    con = duckdb.connect()
+    with pytest.raises(SystemExit):
+        bd.ingest_file(con, item, downloads, lambda m: None)
+
+
+def test_fixture_derived_column_collision_rejected(tmp_path):
+    header = ("Facility ID", "Measure ID", "Start Date", "start_date_parsed")
+    rows = [["010001", "M1", "07/01/2024", "x"]]
+    item, downloads = _plan_item(tmp_path, rows, header=header,
+                                 grain=("Facility ID", "Measure ID"))
+    item["derived_date_cols"] = {"start_date_parsed": "Start Date"}
+    con = duckdb.connect()
+    with pytest.raises(SystemExit):
+        bd.ingest_file(con, item, downloads, lambda m: None)
+
+
+def test_quality_measures_view_sql():
+    sql = bd.family_view_sql(PLAN, "pdc_measure", "quality_measures")
+    assert "UNION ALL BY NAME" in sql
+    assert '"facility_id"' in sql.lower() and '"measure_id"' in sql.lower()
+    # names-only promise: the view selects verbatim source columns, not the
+    # derived physical date columns
+    assert "start_date_parsed" not in sql

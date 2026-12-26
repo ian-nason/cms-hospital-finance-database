@@ -1,0 +1,210 @@
+{
+ "sql_file": "/home/inason/datapond-scratch/run-20261226-fable/hospital/replay/hospital.sql",
+ "time": "2026-12-26T17:36:31.937190+00:00",
+ "queries": [
+  {
+   "sql": "create temp table svc as select rndrng_prvdr_ccn ccn,count(*) n,sum(tot_dschrgs::int) ds,sum(tot_dschrgs::int * avg_mdcr_pymt_amt::double) payment from pay.inpatient_2024 group by 1",
+   "fields": [
+    "Count"
+   ],
+   "rows": [
+    [
+     2906
+    ]
+   ]
+  },
+  {
+   "sql": "create temp table reports as select \"Provider CCN\" ccn, \"Rural Versus Urban\" ru,try_cast(\"Net Income from Service to Patients\" as double) op_income,try_cast(\"Net Patient Revenue\" as double) rev,try_cast(\"Total Costs\" as double) as total_costs,try_cast(\"Cost of Uncompensated Care\" as double) uncomp,try_strptime(\"Fiscal Year End Date\",'%m/%d/%Y')::date en,try_strptime(\"Fiscal Year Begin Date\",'%m/%d/%Y')::date st,count(*) over(partition by \"Provider CCN\") nr from fin.cost_report_2024",
+   "fields": [
+    "Count"
+   ],
+   "rows": [
+    [
+     6109
+    ]
+   ]
+  },
+  {
+   "sql": "select count(*),count(distinct ccn),count(distinct ccn)filter(where ccn in (select ccn from svc))from reports",
+   "fields": [
+    "count_star()",
+    "count(DISTINCT ccn)",
+    "count(DISTINCT ccn) FILTER (WHERE (ccn = ANY(SELECT ccn FROM svc)))"
+   ],
+   "rows": [
+    [
+     6109,
+     6026,
+     2895
+    ]
+   ]
+  },
+  {
+   "sql": "create temp table control as select a.*,b.Tot_Dschrgs::int prov_ds,b.Tot_Mdcr_Pymt_Amt::double prov_pay from svc a left join fin.inpatient_provider_2024 b on a.ccn=b.rndrng_prvdr_ccn",
+   "fields": [
+    "Count"
+   ],
+   "rows": [
+    [
+     2906
+    ]
+   ]
+  },
+  {
+   "sql": "select count(*),count(prov_ds),round(sum(ds)/sum(prov_ds),6),round(sum(payment)/sum(prov_pay),6) from control",
+   "fields": [
+    "count_star()",
+    "count(prov_ds)",
+    "round((sum(ds) / sum(prov_ds)), 6)",
+    "round((sum(payment) / sum(prov_pay)), 6)"
+   ],
+   "rows": [
+    [
+     2906,
+     2906,
+     0.718144,
+     0.70257
+    ]
+   ]
+  },
+  {
+   "sql": "select ccn,ds,prov_ds,round(payment-prov_pay,2) excess from control where payment>prov_pay+n or ds>prov_ds",
+   "fields": [
+    "ccn",
+    "ds",
+    "prov_ds",
+    "excess"
+   ],
+   "rows": [
+    [
+     "110209",
+     540,
+     539,
+     8795.0
+    ]
+   ]
+  },
+  {
+   "sql": "create temp table eligible as select * from reports join svc using(ccn) where nr=1 and en-st>=360 and rev>0 and total_costs>0 and ru in ('R','U')",
+   "fields": [
+    "Count"
+   ],
+   "rows": [
+    [
+     2772
+    ]
+   ]
+  },
+  {
+   "sql": "select ru,count(*),count(op_income),round(100*median(op_income/rev),4),round(100*median(uncomp/total_costs),4),min(st),max(en) from eligible group by ru order by 1",
+   "fields": [
+    "ru",
+    "count_star()",
+    "count(op_income)",
+    "round((100 * median((op_income / rev))), 4)",
+    "round((100 * median((uncomp / total_costs))), 4)",
+    "min(st)",
+    "max(en)"
+   ],
+   "rows": [
+    [
+     "R",
+     1190,
+     1190,
+     -2.046,
+     3.409,
+     "2023-10-01",
+     "2025-08-31"
+    ],
+    [
+     "U",
+     1582,
+     1582,
+     0.7199,
+     3.455,
+     "2023-10-01",
+     "2025-08-31"
+    ]
+   ]
+  },
+  {
+   "sql": "create temp table hwr as select \"Facility ID\" ccn,try_cast(\"Score\" as double) score,try_cast(\"Denominator\" as int) denom,start_date_parsed st2,end_date_parsed en2,\"Measure Name\" measure from fin.unplanned_visits where \"Measure ID\"='Hybrid_HWR'",
+   "fields": [
+    "Count"
+   ],
+   "rows": [
+    [
+     4787
+    ]
+   ]
+  },
+  {
+   "sql": "select measure,st2,en2,count(*),count(distinct ccn),count(score) from hwr group by 1,2,3",
+   "fields": [
+    "measure",
+    "st2",
+    "en2",
+    "count_star()",
+    "count(DISTINCT ccn)",
+    "count(score)"
+   ],
+   "rows": [
+    [
+     "Hybrid Hospital-Wide All-Cause Readmission Measure (HWR)",
+     "2024-07-01",
+     "2025-06-30",
+     4787,
+     4787,
+     4308
+    ]
+   ]
+  },
+  {
+   "sql": "select ru,count(*) hospitals,count(h.ccn) linked,count(score) scored,countif(least(en,en2)>=greatest(st,st2) and score is not null) overlap_scored,countif(st=st2 and en=en2 and score is not null) exact_dates,median(score) median_as_reported from eligible left join hwr h using(ccn) group by 1 order by 1",
+   "fields": [
+    "ru",
+    "hospitals",
+    "linked",
+    "scored",
+    "overlap_scored",
+    "exact_dates",
+    "median_as_reported"
+   ],
+   "rows": [
+    [
+     "R",
+     1190,
+     1174,
+     1174,
+     1174,
+     383,
+     16.1
+    ],
+    [
+     "U",
+     1582,
+     1570,
+     1563,
+     1563,
+     466,
+     16.2
+    ]
+   ]
+  },
+  {
+   "sql": "select count(*) as service_cohort,count(h.ccn),count(h.score) from svc left join hwr h using(ccn)",
+   "fields": [
+    "service_cohort",
+    "count(h.ccn)",
+    "count(h.score)"
+   ],
+   "rows": [
+    [
+     2906,
+     2854,
+     2844
+    ]
+   ]
+  }
+ ]
+}
