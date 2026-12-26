@@ -1,0 +1,612 @@
+{
+  "what": "docs-only provenance repair of release-manifest.json on the Hugging Face dataset repo; no data file, card, or dictionary changed (git blob / LFS identity proven below)",
+  "dataset_id": "cms-hospital-finance",
+  "hf_repo": "Nason/cms-hospital-finance-database",
+  "old_revision": "f9aa0f0726e761eb32f213017a6d9b825a31a76c",
+  "new_revision": "b5f74d19ae6e193ebed2953123ad7f9a8315f51b",
+  "repaired_build_block": {
+    "access_gaps": [],
+    "built_at": "2026-12-26T17:34:07Z",
+    "command": "python build_database.py",
+    "db": "cms-hospital-finance.duckdb",
+    "db_bytes": 82587648,
+    "db_sha256": "9e716e3d7d75e0798d12b766f1d2469578abcedcd15a7f349f380f23cecf4c83",
+    "duckdb": "1.5.6",
+    "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+    "git_commit": null,
+    "git_commit_status": "unresolved \u2014 see reproduction_of_commit",
+    "git_remote": "https://github.com/ian-nason/cms-hospital-finance-database",
+    "gzip_sources": [
+      {
+        "gz": "cost_report_2011.csv.gz",
+        "gz_bytes": 1854034,
+        "gz_sha256": "3a78eebd78e430360a12222530f877035a12cc50d1d06a6e22753caf73fa4fcc",
+        "member": "CostReport_2011_Final.csv",
+        "member_sha256": "cf893221cd007bc488dd7b99061290df7585eaebe92630c8929715f29d779086"
+      },
+      {
+        "gz": "cost_report_2012.csv.gz",
+        "gz_bytes": 1878120,
+        "gz_sha256": "b15bf6a0154650db1271ab3dbb3ff51b3e2daaa72d2c8a52625cad67826a236a",
+        "member": "CostReport_2012_Final.csv",
+        "member_sha256": "d15d3af87c702d11c6e627005294f6e517719a4ef38809336873178c9c6da456"
+      },
+      {
+        "gz": "cost_report_2013.csv.gz",
+        "gz_bytes": 1895529,
+        "gz_sha256": "0358f13d69777987b397503618edfbe76c2f0763ab29f089a04732b46349206c",
+        "member": "CostReport_2013_Final.csv",
+        "member_sha256": "33d5a9c50c41e378750066b7b7992fb8f017a525a753921c9b8a03ffc5208685"
+      },
+      {
+        "gz": "cost_report_2014.csv.gz",
+        "gz_bytes": 1896386,
+        "gz_sha256": "d3513a926e189bfe4eab348571b1f6a2948d535d04b259917d0100282f4dd5a6",
+        "member": "CostReport_2014_Final.csv",
+        "member_sha256": "7ef533424449ea46329b5f4ba18da112254b6fa83ee0d8b60c8563c6ccf078be"
+      },
+      {
+        "gz": "cost_report_2015.csv.gz",
+        "gz_bytes": 1898517,
+        "gz_sha256": "163f61b85f2bed49dddb312ccfbfb3f605cc824afdf1b832d7e969506e3c9df4",
+        "member": "CostReport_2015_Final.csv",
+        "member_sha256": "769cbc20bfd7804c8b27918ad7bbeb6e6507b20612a03e437de757c3e8b0e5b9"
+      },
+      {
+        "gz": "cost_report_2016.csv.gz",
+        "gz_bytes": 1883655,
+        "gz_sha256": "0e3088cebbf47254a06df0f3f1a00792d2da5d1f0054b67ea7d75310a18dad27",
+        "member": "CostReport_2016_Final.csv",
+        "member_sha256": "525baaaf2d01115bc19fa0971f73110cb70f1d71bce8f32cdb063ab4de14af8a"
+      },
+      {
+        "gz": "cost_report_2017.csv.gz",
+        "gz_bytes": 1868476,
+        "gz_sha256": "8e077a5b10965a10235cbcfa832b77631a282b11a1ad7600493ba6687a946b39",
+        "member": "CostReport_2017_Final.csv",
+        "member_sha256": "405888ab4b9e19c0e2597b59f024f0cbaddaa0d0432682ddafbfb8493760df97"
+      },
+      {
+        "gz": "cost_report_2018.csv.gz",
+        "gz_bytes": 1869130,
+        "gz_sha256": "c244eaeae43c9b99f0b137f6fa694fcfd891274305fcbecfe6efadeeb83b6123",
+        "member": "CostReport_2018_Final.csv",
+        "member_sha256": "784e2f27f5ff126235c36576d2a838f8752437c5edcff7c90dda62dc59f69195"
+      },
+      {
+        "gz": "cost_report_2019.csv.gz",
+        "gz_bytes": 1862727,
+        "gz_sha256": "2152a235d0754afd3ac12abca1f7ff472f71709911b5c5a17a0c567ac0304377",
+        "member": "CostReport_2019_Final.csv",
+        "member_sha256": "26be9187e5acbfbd867ebfd863f842a22bacd6fe423a1088f252dcdbfe797ffb"
+      },
+      {
+        "gz": "cost_report_2020.csv.gz",
+        "gz_bytes": 1852846,
+        "gz_sha256": "99cfb70de0e20cd22bee6fecaa57899f5da6be220e24b17aec59c0f6a01884f3",
+        "member": "CostReport_2020_Final.csv",
+        "member_sha256": "1c9eb532587ed02e4703a1bf954900dc2e886132419ec722fb101919a3680883"
+      },
+      {
+        "gz": "cost_report_2021.csv.gz",
+        "gz_bytes": 1852678,
+        "gz_sha256": "94d226e6997dd8365414b95a75f23ddeeeaa8a363c8424a3d353d116c1255fdf",
+        "member": "CostReport_2021_Final.csv",
+        "member_sha256": "9ad1c3655dab084e7c9666c2103aba6422f555b5acb1e860d5c80a572acfb6af"
+      },
+      {
+        "gz": "cost_report_2022.csv.gz",
+        "gz_bytes": 1850014,
+        "gz_sha256": "cf716b585b6fbb10b95fa9b223491c8cc5361399cc28791411b8f9d4f32d1d97",
+        "member": "CostReport_2022_Final.csv",
+        "member_sha256": "4633eaa53eed156bb6480ba76c4fad426236a3b4f7a345a77f12bd511c427a4f"
+      },
+      {
+        "gz": "cost_report_2023.csv.gz",
+        "gz_bytes": 1860581,
+        "gz_sha256": "04c3e775cfd6404e10eb5cb7628ac6602c6e05ef09992e20892d061d0e854ed9",
+        "member": "CostReport_2023_Final.csv",
+        "member_sha256": "0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878"
+      },
+      {
+        "gz": "cost_report_2024.csv.gz",
+        "gz_bytes": 1849811,
+        "gz_sha256": "0f118a8a9ffedbc46b633abf644bd40bd00969177e0e649cb21395952bb4ffa2",
+        "member": "CostReport_2024_Final.csv",
+        "member_sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782"
+      },
+      {
+        "gz": "unplanned_visits.csv.gz",
+        "gz_bytes": 865938,
+        "gz_sha256": "5d01b04b7bc0f049cdfc5ce1749a4e04ecef9b88ba54dea8817023a0744d19b5",
+        "member": "Unplanned_Hospital_Visits-Hospital.csv",
+        "member_sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7"
+      },
+      {
+        "gz": "complications_deaths.csv.gz",
+        "gz_bytes": 1150492,
+        "gz_sha256": "86f3af8c1ff40c673aef6afc2a9c1d28b09017e3c081fe7700ef3d81fde1862d",
+        "member": "Complications_and_Deaths-Hospital.csv",
+        "member_sha256": "bef8b0df0727a0760529fd3a0c4d5b32e6f1fe2b1e7953e36b322a33762f35e0"
+      },
+      {
+        "gz": "hospital_general_snapshot.csv.gz",
+        "gz_bytes": 256133,
+        "gz_sha256": "3c2b413eab124f9a371502ecf01104c04ca28d521530e9a6d3791c3ca5079f79",
+        "member": "Hospital_General_Information_2.csv",
+        "member_sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559"
+      },
+      {
+        "gz": "inpatient_provider_2013.csv.gz",
+        "gz_bytes": 316462,
+        "gz_sha256": "aff557554932716600403d8789ea3bbc12eff1d14e0dbce9d259b7d95a92ce3c",
+        "member": "MUP_INP_RY24_P04_V10_DY13_Prv.CSV",
+        "member_sha256": "344b36d41e3f188e37fcd334c1689814018672b497f9204c837957faabf72445"
+      },
+      {
+        "gz": "inpatient_provider_2014.csv.gz",
+        "gz_bytes": 314278,
+        "gz_sha256": "92ab4a8130f6cb403bc1ebc09f187a32844aa5b9851bf5e22eeef5d57b575769",
+        "member": "MUP_INP_RY24_P04_V10_DY14_Prv.CSV",
+        "member_sha256": "c3f0ddc0dcee298949f4039cfc71f011151d20a8b5028ecd4ceb4fdee6f16d3f"
+      },
+      {
+        "gz": "inpatient_provider_2015.csv.gz",
+        "gz_bytes": 311101,
+        "gz_sha256": "f74d5c2cf2f39663bbdf0b33023523e40bd54bcf70e9dae6fa2803decc603e90",
+        "member": "MUP_INP_RY24_P04_V10_DY15_Prv.CSV",
+        "member_sha256": "333ceaeb5926b4635f425d4a8abf6d17b1ecbbcd87cbf49285b1da7891807827"
+      },
+      {
+        "gz": "inpatient_provider_2016.csv.gz",
+        "gz_bytes": 308602,
+        "gz_sha256": "723f2b57ad56a6c44e613e6178c3576f14697cb10820e5ef41653521327fd724",
+        "member": "MUP_INP_RY24_P04_V10_DY16_Prv.CSV",
+        "member_sha256": "54b6a21b28096820cfc46e533029af36cbc1dc44b4a9cd534e05767c06b50b75"
+      },
+      {
+        "gz": "inpatient_provider_2017.csv.gz",
+        "gz_bytes": 735732,
+        "gz_sha256": "2d8fdfa9c472a580840d7e84f7c6eaed2632b37cc01d6bd1901620e931ccc1a5",
+        "member": "MUP_INP_RY24_P04_V10_DY17_Prv.CSV",
+        "member_sha256": "74dd1c18443055c08fc6a4564b920b6b43870591cfef40e27ca1eb01d42d13db"
+      },
+      {
+        "gz": "inpatient_provider_2018.csv.gz",
+        "gz_bytes": 730550,
+        "gz_sha256": "362bad031d63bffff1b083fd3075695add216f75ef86e099a12382d9a055f353",
+        "member": "MUP_INP_RY24_P04_V10_DY18_Prv.CSV",
+        "member_sha256": "60da57d12dd1435878beb14c20e21c85bc95838c4c16d9cae5a8211369d759d2"
+      },
+      {
+        "gz": "inpatient_provider_2019.csv.gz",
+        "gz_bytes": 718602,
+        "gz_sha256": "79aefa1de968a31f29f67c1644f6cc2079b462ca2e65f39bb79924cf1469ac17",
+        "member": "MUP_INP_RY24_P04_V10_DY19_Prv.CSV",
+        "member_sha256": "f2bb123d8fdadcc86ee99168d9a435b070f65d6485e13f2b9718c33b5a396826"
+      },
+      {
+        "gz": "inpatient_provider_2020.csv.gz",
+        "gz_bytes": 702545,
+        "gz_sha256": "f08dff517fe2ae89b2ccd5fe11aba6c2bb29b1d13b710604c7bf2421209c0f0f",
+        "member": "MUP_INP_RY24_P04_V10_DY20_Prv.CSV",
+        "member_sha256": "09adbac6d206e17a23e34952cb0c787b4f36166b2e3bdf4fb48d258819e22cef"
+      },
+      {
+        "gz": "inpatient_provider_2021.csv.gz",
+        "gz_bytes": 693058,
+        "gz_sha256": "bcef54cfd1ff825f5219ad12c44b1c8dc00c05fdf32e3f46ab1b29d516e2318f",
+        "member": "MUP_INP_RY24_P04_V10_DY21_Prv.CSV",
+        "member_sha256": "e846567c3790aeebddbfac2ff664f019e07d244142cbd754e334ddaaeefaba46"
+      },
+      {
+        "gz": "inpatient_provider_2022.csv.gz",
+        "gz_bytes": 690609,
+        "gz_sha256": "a08d776f68478dbf308fb6403da80b07cc759a8f9faada7066d4ececeda68fce",
+        "member": "MUP_INP_RY24_P04_V10_DY22_Prv.CSV",
+        "member_sha256": "fd7936a716b4973691020cb5d6775eecbe5f0365a27c8acbcbfed240381da77a"
+      },
+      {
+        "gz": "inpatient_provider_2023.csv.gz",
+        "gz_bytes": 679274,
+        "gz_sha256": "423571ae1d27747df3a1c042916efd109fe046ed67746f1aeabbb0d8950b6e14",
+        "member": "MUP_INP_RY25_P04_V10_DY23_Prv.CSV",
+        "member_sha256": "b5e74604a1ce1d5ca6ee8506595a77a0076f21aaa3e90a42c2516ed8100b4c1d"
+      },
+      {
+        "gz": "inpatient_provider_2024.csv.gz",
+        "gz_bytes": 667717,
+        "gz_sha256": "527218314e560bc6942db0f7b33efe38ed8df42a646d8b969a539e915d8a4167",
+        "member": "mup_inp_ry26_p04_v10_dy24_prv.csv",
+        "member_sha256": "c8c556451429e3517efa4dd2c7cc9b707b2344af42ff96c284221ad1062dc705"
+      }
+    ],
+    "plan_frozen_utc": "2026-12-26T17:26:01Z",
+    "provenance_repair": {
+      "basis": "builder history (a1700909 is the parent-era head of 2026-12-23; f5a98d2 committed the build inputs at 2026-12-26T17:39:13Z) and the committed-tree reproduction evidence cited in reproduction_note.",
+      "repair": "metadata-only: the published build block held a null top-level git_commit plus a nested receipt sub-block whose git_commit was the repo HEAD recorded mid-build (a prior head, not the executing tree). The nested sub-block's built_at/command/environment were lifted verbatim to this level; its prior-head commit is kept as recorded_prior_head. No data file changed in this revision.",
+      "repaired_at": "2026-12-26T19:49:02Z"
+    },
+    "recorded_prior_head": "a1700909fcd74306b45ac655c16e30a073141b81",
+    "reproduction_note": "The executing tree as a whole was never committed, so no commit in the builder repo's history is provably the execution tree; git_commit therefore stays null rather than inventing one. A verification rebuild from the committed tree f5a98d225bea2e9b00ebec11ca68f088ffce7e20 passed the identical gate suite and is byte-logically identical to the published file on all 31 substantive tables and _columns (order-free full-table multiset digests; _metadata differs only in built_at; file bytes differ because DuckDB storage is not write-deterministic). Evidence: evidence/reproduction-note.json at builder commit 020f5b112eb265e4f82e42438f911ffd34cbb298 (ian-nason/cms-hospital-finance-database); also run-20261226-fable receipts/evidence/hospital/reproduction-note.json.",
+    "reproduction_of_commit": "f5a98d225bea2e9b00ebec11ca68f088ffce7e20",
+    "tables": [
+      {
+        "bytes": 4151511,
+        "checked_utc": "2026-12-26T17:33:39Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6152,
+        "sha256": "cf893221cd007bc488dd7b99061290df7585eaebe92630c8929715f29d779086",
+        "table": "cost_report_2011"
+      },
+      {
+        "bytes": 4203668,
+        "checked_utc": "2026-12-26T17:33:40Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6227,
+        "sha256": "d15d3af87c702d11c6e627005294f6e517719a4ef38809336873178c9c6da456",
+        "table": "cost_report_2012"
+      },
+      {
+        "bytes": 4241430,
+        "checked_utc": "2026-12-26T17:33:41Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6248,
+        "sha256": "33d5a9c50c41e378750066b7b7992fb8f017a525a753921c9b8a03ffc5208685",
+        "table": "cost_report_2013"
+      },
+      {
+        "bytes": 4245527,
+        "checked_utc": "2026-12-26T17:33:41Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6250,
+        "sha256": "7ef533424449ea46329b5f4ba18da112254b6fa83ee0d8b60c8563c6ccf078be",
+        "table": "cost_report_2014"
+      },
+      {
+        "bytes": 4241420,
+        "checked_utc": "2026-12-26T17:33:42Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6258,
+        "sha256": "769cbc20bfd7804c8b27918ad7bbeb6e6507b20612a03e437de757c3e8b0e5b9",
+        "table": "cost_report_2015"
+      },
+      {
+        "bytes": 4207542,
+        "checked_utc": "2026-12-26T17:33:43Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6211,
+        "sha256": "525baaaf2d01115bc19fa0971f73110cb70f1d71bce8f32cdb063ab4de14af8a",
+        "table": "cost_report_2016"
+      },
+      {
+        "bytes": 4175965,
+        "checked_utc": "2026-12-26T17:33:43Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6175,
+        "sha256": "405888ab4b9e19c0e2597b59f024f0cbaddaa0d0432682ddafbfb8493760df97",
+        "table": "cost_report_2017"
+      },
+      {
+        "bytes": 4175984,
+        "checked_utc": "2026-12-26T17:33:44Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6161,
+        "sha256": "784e2f27f5ff126235c36576d2a838f8752437c5edcff7c90dda62dc59f69195",
+        "table": "cost_report_2018"
+      },
+      {
+        "bytes": 4159341,
+        "checked_utc": "2026-12-26T17:33:45Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6125,
+        "sha256": "26be9187e5acbfbd867ebfd863f842a22bacd6fe423a1088f252dcdbfe797ffb",
+        "table": "cost_report_2019"
+      },
+      {
+        "bytes": 4127703,
+        "checked_utc": "2026-12-26T17:33:45Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6060,
+        "sha256": "1c9eb532587ed02e4703a1bf954900dc2e886132419ec722fb101919a3680883",
+        "table": "cost_report_2020"
+      },
+      {
+        "bytes": 4133308,
+        "checked_utc": "2026-12-26T17:33:46Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6058,
+        "sha256": "9ad1c3655dab084e7c9666c2103aba6422f555b5acb1e860d5c80a572acfb6af",
+        "table": "cost_report_2021"
+      },
+      {
+        "bytes": 4132213,
+        "checked_utc": "2026-12-26T17:33:47Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6069,
+        "sha256": "4633eaa53eed156bb6480ba76c4fad426236a3b4f7a345a77f12bd511c427a4f",
+        "table": "cost_report_2022"
+      },
+      {
+        "bytes": 4155060,
+        "checked_utc": "2026-12-26T17:33:47Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6109,
+        "sha256": "0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878",
+        "table": "cost_report_2023"
+      },
+      {
+        "bytes": 4153389,
+        "checked_utc": "2026-12-26T17:33:48Z",
+        "grain": [
+          "rpt_rec_num"
+        ],
+        "rows": 6109,
+        "sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+        "table": "cost_report_2024"
+      },
+      {
+        "bytes": 18761989,
+        "checked_utc": "2026-12-26T17:33:49Z",
+        "grain": [
+          "Facility ID",
+          "Measure ID",
+          "Start Date",
+          "End Date"
+        ],
+        "rows": 67018,
+        "sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7",
+        "table": "unplanned_visits"
+      },
+      {
+        "bytes": 22645481,
+        "checked_utc": "2026-12-26T17:33:50Z",
+        "grain": [
+          "Facility ID",
+          "Measure ID",
+          "Start Date",
+          "End Date"
+        ],
+        "rows": 95740,
+        "sha256": "bef8b0df0727a0760529fd3a0c4d5b32e6f1fe2b1e7953e36b322a33762f35e0",
+        "table": "complications_deaths"
+      },
+      {
+        "bytes": 1461350,
+        "checked_utc": "2026-12-26T17:33:50Z",
+        "grain": [
+          "Facility ID"
+        ],
+        "rows": 5435,
+        "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+        "table": "hospital_general_snapshot"
+      },
+      {
+        "bytes": 962453,
+        "checked_utc": "2026-12-26T17:33:50Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3381,
+        "sha256": "344b36d41e3f188e37fcd334c1689814018672b497f9204c837957faabf72445",
+        "table": "inpatient_provider_2013"
+      },
+      {
+        "bytes": 956447,
+        "checked_utc": "2026-12-26T17:33:50Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3359,
+        "sha256": "c3f0ddc0dcee298949f4039cfc71f011151d20a8b5028ecd4ceb4fdee6f16d3f",
+        "table": "inpatient_provider_2014"
+      },
+      {
+        "bytes": 945906,
+        "checked_utc": "2026-12-26T17:33:51Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3316,
+        "sha256": "333ceaeb5926b4635f425d4a8abf6d17b1ecbbcd87cbf49285b1da7891807827",
+        "table": "inpatient_provider_2015"
+      },
+      {
+        "bytes": 938104,
+        "checked_utc": "2026-12-26T17:33:51Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3287,
+        "sha256": "54b6a21b28096820cfc46e533029af36cbc1dc44b4a9cd534e05767c06b50b75",
+        "table": "inpatient_provider_2016"
+      },
+      {
+        "bytes": 1929466,
+        "checked_utc": "2026-12-26T17:33:51Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3257,
+        "sha256": "74dd1c18443055c08fc6a4564b920b6b43870591cfef40e27ca1eb01d42d13db",
+        "table": "inpatient_provider_2017"
+      },
+      {
+        "bytes": 1920457,
+        "checked_utc": "2026-12-26T17:33:51Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3249,
+        "sha256": "60da57d12dd1435878beb14c20e21c85bc95838c4c16d9cae5a8211369d759d2",
+        "table": "inpatient_provider_2018"
+      },
+      {
+        "bytes": 1890111,
+        "checked_utc": "2026-12-26T17:33:52Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3198,
+        "sha256": "f2bb123d8fdadcc86ee99168d9a435b070f65d6485e13f2b9718c33b5a396826",
+        "table": "inpatient_provider_2019"
+      },
+      {
+        "bytes": 1859836,
+        "checked_utc": "2026-12-26T17:33:52Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3156,
+        "sha256": "09adbac6d206e17a23e34952cb0c787b4f36166b2e3bdf4fb48d258819e22cef",
+        "table": "inpatient_provider_2020"
+      },
+      {
+        "bytes": 1844331,
+        "checked_utc": "2026-12-26T17:33:52Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3134,
+        "sha256": "e846567c3790aeebddbfac2ff664f019e07d244142cbd754e334ddaaeefaba46",
+        "table": "inpatient_provider_2021"
+      },
+      {
+        "bytes": 1833223,
+        "checked_utc": "2026-12-26T17:33:52Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3120,
+        "sha256": "fd7936a716b4973691020cb5d6775eecbe5f0365a27c8acbcbfed240381da77a",
+        "table": "inpatient_provider_2022"
+      },
+      {
+        "bytes": 1811896,
+        "checked_utc": "2026-12-26T17:33:52Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3093,
+        "sha256": "b5e74604a1ce1d5ca6ee8506595a77a0076f21aaa3e90a42c2516ed8100b4c1d",
+        "table": "inpatient_provider_2023"
+      },
+      {
+        "bytes": 1783618,
+        "checked_utc": "2026-12-26T17:33:53Z",
+        "grain": [
+          "Rndrng_Prvdr_CCN"
+        ],
+        "rows": 3044,
+        "sha256": "c8c556451429e3517efa4dd2c7cc9b707b2344af42ff96c284221ad1062dc705",
+        "table": "inpatient_provider_2024"
+      }
+    ],
+    "tree_state": "dirty at build: HEAD was a1700909fcd74306b45ac655c16e30a073141b81 (recorded_prior_head) and the build inputs were uncommitted when the build ran (built_at 2026-12-26T17:34:07Z); they were committed minutes later as f5a98d225bea2e9b00ebec11ca68f088ffce7e20 (2026-12-26T17:39:13Z)",
+    "views": [
+      "cost_reports",
+      "inpatient_provider",
+      "quality_measures"
+    ]
+  },
+  "identity_proof": {
+    "before": {
+      "cms-hospital-finance.duckdb": {
+        "size": 82587648,
+        "blob_id": "1250b3ac599fdb11c22bbd7a1d95e5fcd5003f62",
+        "lfs_sha256": "9e716e3d7d75e0798d12b766f1d2469578abcedcd15a7f349f380f23cecf4c83",
+        "lfs_size": 82587648
+      },
+      "README.md": {
+        "size": 28644,
+        "blob_id": "dafb0d2fc80e741938cc4978038ec3f9d16ff382",
+        "lfs_sha256": null,
+        "lfs_size": null
+      },
+      "DICTIONARY.md": {
+        "size": 161985,
+        "blob_id": "0a2a5d012cfce8717230e88fababc9b8bd3d71f1",
+        "lfs_sha256": null,
+        "lfs_size": null
+      },
+      "release-manifest.json": {
+        "size": 42556,
+        "blob_id": "4010bcb5090cb8b0c64cde681e84c2cd26ce3cc3",
+        "lfs_sha256": null,
+        "lfs_size": null
+      }
+    },
+    "after": {
+      "cms-hospital-finance.duckdb": {
+        "size": 82587648,
+        "blob_id": "1250b3ac599fdb11c22bbd7a1d95e5fcd5003f62",
+        "lfs_sha256": "9e716e3d7d75e0798d12b766f1d2469578abcedcd15a7f349f380f23cecf4c83",
+        "lfs_size": 82587648
+      },
+      "README.md": {
+        "size": 28644,
+        "blob_id": "dafb0d2fc80e741938cc4978038ec3f9d16ff382",
+        "lfs_sha256": null,
+        "lfs_size": null
+      },
+      "DICTIONARY.md": {
+        "size": 161985,
+        "blob_id": "0a2a5d012cfce8717230e88fababc9b8bd3d71f1",
+        "lfs_sha256": null,
+        "lfs_size": null
+      },
+      "release-manifest.json": {
+        "size": 44483,
+        "blob_id": "d8b3094d69a53964e9f209b61829663e0028f737",
+        "lfs_sha256": null,
+        "lfs_size": null
+      }
+    }
+  },
+  "client_retests": {
+    "python": {
+      "attach_url": "https://huggingface.co/datasets/Nason/cms-hospital-finance-database/resolve/b5f74d19ae6e193ebed2953123ad7f9a8315f51b/cms-hospital-finance.duckdb",
+      "base_tables": 31,
+      "hospital_general_snapshot": 5435,
+      "unplanned_visits": 67018,
+      "complications_deaths": 95740,
+      "cost_report_2024": 6109
+    },
+    "python_client": "datapond 0.1.8 (python), duckdb 1.5.1",
+    "r": {
+      "revision": "b5f74d19ae6e193ebed2953123ad7f9a8315f51b",
+      "base_tables": 31,
+      "hospital_general_snapshot": 5435,
+      "hybrid_hwr": 4787
+    },
+    "r_client": "R env: datapond 0.1.1, duckdb 1.5.5 (Rscript --vanilla, no token)"
+  },
+  "run": "run-20261226b-fable (provenance lane)",
+  "gate": "datapond-build 0.1.9 (tag v0.1.9): publish_release now fails closed on dirty trees, unresolved/detached HEAD and missing source identities; validate_manifest_provenance rejects a manifest whose build.git_commit is not a full sha unless it carries the documented git_commit_status + reproduction_of_commit repair form"
+}
